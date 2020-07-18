@@ -207,11 +207,11 @@ public final void clearText(){...}
 ...creates a property "text" with reader, writer, resetter and notify signal.
 
 Further annotations reflect the corresponding features of Qt properties:
-* </code>@QtPropertyRequired</code>
-* </code>@QtPropertyScriptable</code>
-* </code>@QtPropertyStored</code>
-* </code>@QtPropertyUser</code>
-* </code>@QtPropertyConstant</code>
-* </code>@QtPropertyDesignable</code>
+* <code>@QtPropertyRequired</code>
+* <code>@QtPropertyScriptable</code>
+* <code>@QtPropertyStored</code>
+* <code>@QtPropertyUser</code>
+* <code>@QtPropertyConstant</code>
+* <code>@QtPropertyDesignable</code>
 
 
