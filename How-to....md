@@ -2,7 +2,7 @@
 ## Requirements
 * [Apache Ant](https://ant.apache.org/) (min. 1.10.x)
 * Java Development Kit (e.g. [OpenJDK](https://adoptopenjdk.net/), tested with Java 1.8 and 14)
-* Qt (using the Qt Online Installer)
+* Qt 5.15 (using the Qt Online Installer)
 * C++ compiler (XCode, Clang, MinGW, MSVC2019)
 * chrpath (Linux only)
 
