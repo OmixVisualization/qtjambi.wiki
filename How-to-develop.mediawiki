@@ -188,7 +188,7 @@ this.emit(this.sizeChanged, new QSize(3,5));
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
 
-All features supported by [https://doc.qt.io/qt-5/properties.html|Qt properties] are also available in QtJambi:
+All features supported by [https://doc.qt.io/qt-5/properties.html Qt properties] are also available in QtJambi:
 
 <source lang="java">
 @QtPropertyNotify(name="text")
