@@ -92,13 +92,99 @@ QObject parenthood avoids the garbage collection to delete the child objects of 
 
 === QObject and QMetaObject ===
 
-By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods. Basically, all non-static methods in the new class are considered to be invokable by Qt. You can avoid this by annotating the method with <code>@QtUninvokable</code>. On the other hand, static methods and constructors can be made invokable with annotation <code>@QtInvokable</code>.
+By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods.
+
+==== Methods ====
+
+Basically, all non-static methods in the new class are considered to be invokable by Qt. You can avoid this by annotating the method with <code>@QtUninvokable</code>. On the other hand, static methods and constructors can be made invokable with annotation <code>@QtInvokable</code>.
 
 <source lang="Java">
 @QtUninvokable
 private void analyze() {
 }
 </source>
+
+==== Signals ====
+
+The signal-slot mechanism in Java has a different appearance as in C++ as faced below:
+
+Signals in C++ are methods prefixed by the key word <code>signals</code>.
+
+<source lang="c++">
+// defining signals in C++
+signals:
+	void stateChanged();
+	void textChanged(const QString& text);
+	void sizeChanged(const QSize& size, QPrivateSignal);
+
+// defining slots
+public slots:
+	void onStatechanged();
+	void onTextChanged(const QString& text);
+	void onSizeChanged(const QSize& size);
+</source>
+
+In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguemnts.
+
+<source lang="java">
+// defining signals in Java
+public final Signal0 stateChanged = new Signal0();
+public final Signal1<String> textChanged = new Signal1<>();
+public final PrivateSignal1<QSize> sizeChanged = new PrivateSignal1<>();
+
+// defining slots
+void onStatechanged(){}
+void onTextChanged(String text){}
+void onSizeChanged(QSize size){}
+</source>
+
+Creating signal-slot connections in C++ is done with <code>QObject::connect(...)</code>:
+
+<source lang="c++">
+// connecting signals in C++
+QObject::connect(this, SIGNAL(statechanged()), this, SLOT(onStatechanged()));
+QObject::connect(this, SIGNAL(textChanged(QString)), this, SLOT(onTextChanged(QString)));
+QObject::connect(this, SIGNAL(sizeChanged(QSize)), this, SLOT(onSizeChanged(QSize)));
+
+// connecting signals in C++ with function pointers
+QObject::connect(this, ObjectType::statechanged, this, ObjectType::onStatechanged);
+QObject::connect(this, ObjectType::textChanged, this, ObjectType::onTextChanged);
+QObject::connect(this, ObjectType::sizeChanged, this, ObjectType::onSizeChanged);
+</source>
+
+In Java, you can use the connect method of QObject or alternatively the connect method of the signal directly:
+
+<source lang="java">
+// connecting signals in Java textual
+QObject.connect(this, "statechanged()", this, "onStatechanged()");
+QObject.connect(this, "textChanged(String)", this, "onTextChanged(String)");
+QObject.connect(this, "sizeChanged(QSize)", this, "onSizeChanged(QSize)");
+
+// alternatively
+this.statechanged.connect(this, "onStatechanged()");
+this.textChanged.connect(this, "onTextChanged(String)");
+this.sizeChanged.connect(this, "onSizeChanged(QSize)");
+
+// connecting signals in Java with method references
+QObject.connect(this.statechanged, this::onStatechanged);
+QObject.connect(this.textChanged, this::onTextChanged);
+QObject.connect(this.sizeChanged, this::onSizeChanged);
+
+// alternatively
+this.statechanged.connect(this::onStatechanged);
+this.textChanged.connect(this::onTextChanged);
+this.sizeChanged.connect(this::onSizeChanged);
+</source>
+
+Emitting a signal in Java is done by the signal's <code>emit()</code> method. Private methods can only be emitted within their declaring classes:
+
+<source lang="java">
+this.statechanged.emit();
+this.textChanged.emit("new text");
+this.emit(this.sizeChanged, new QSize(3,5));
+</source>
+
+==== Properties ====
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
 
