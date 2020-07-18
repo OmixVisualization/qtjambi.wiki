@@ -55,21 +55,28 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 Following Qt modules are available in QtJambi:
 
+### Qt Essentials
+
 * [QtCore](https://doc.qt.io/qt-5/qtcore-index.html), [QtGui](https://doc.qt.io/qt-5/qtgui-index.html), [QtWidgets](https://doc.qt.io/qt-5/qtwidgets-index.html) and [Platform Headers](https://doc.qt.io/qt-5/qtplatformheaders-index.html) in **qtjambi-5.15.jar**
+* [QtMultimedia](https://doc.qt.io/qt-5/qtmultimedia-index.html) and [QtMultimediaWidgets](https://doc.qt.io/qt-5/qtmultimediawidgets-index.html) in **qtjambi-multimedia-5.15.jar**
+* [QtNetwork](https://doc.qt.io/qt-5/qtnetwork-index.html) in **qtjambi-network-5.15.jar**
+* [QtQml](https://doc.qt.io/qt-5/qtqml-index.html) in **qtjambi-qml-5.15.jar**
+* [QtQuick](https://doc.qt.io/qt-5/qtquick-index.html) in **qtjambi-quick-5.15.jar**
+* [QtQuickControls2](https://doc.qt.io/qt-5/qtquickcontrols-index.html) in **qtjambi-quickcontrols2-5.15.jar**
+* [QtSql](https://doc.qt.io/qt-5/qtsql-index.html) in **qtjambi-sql-5.15.jar**
+* [QtTest](https://doc.qt.io/qt-5/qttest-index.html) in **qtjambi-test-5.15.jar**
+
+### Qt Add-Ons
+
 * [QtBluetooth](https://doc.qt.io/qt-5/qtbluetooth-index.html) in **qtjambi-bluetooth-5.15.jar**
 * [QtConcurrent](https://doc.qt.io/qt-5/qtconcurrent-index.html) in **qtjambi-concurrent-5.15.jar**
 * [QtDBus](https://doc.qt.io/qt-5/qtdbus-index.html) in **qtjambi-dbus-5.15.jar**
 * [QtGamepad](https://doc.qt.io/qt-5/qtgamepad-index.html) in **qtjambi-gamepad-5.15.jar**
 * [QtHelp](https://doc.qt.io/qt-5/qthelp-index.html) in **qtjambi-help-5.15.jar**
 * [QtLocation](https://doc.qt.io/qt-5/qtlocation-index.html) in **qtjambi-location-5.15.jar**
-* [QtMultimedia](https://doc.qt.io/qt-5/qtmultimedia-index.html) and [QtMultimediaWidgets](https://doc.qt.io/qt-5/qtmultimediawidgets-index.html) in **qtjambi-multimedia-5.15.jar**
-* [QtNetwork](https://doc.qt.io/qt-5/qtnetwork-index.html) in **qtjambi-network-5.15.jar**
 * [QtNetworkAuth](https://doc.qt.io/qt-5/qtnetworkauth-index.html) in **qtjambi-networkauth-5.15.jar**
 * [QtPositioning](https://doc.qt.io/qt-5/qtpositioning-index.html) in **qtjambi-positioning-5.15.jar**
 * [QtPrintSupport](https://doc.qt.io/qt-5/qtprintsupport-index.html) in **qtjambi-printsupport-5.15.jar**
-* [QtQml](https://doc.qt.io/qt-5/qtqml-index.html) in **qtjambi-qml-5.15.jar**
-* [QtQuick](https://doc.qt.io/qt-5/qtquick-index.html) in **qtjambi-quick-5.15.jar**
-* [QtQuickControls2](https://doc.qt.io/qt-5/qtquickcontrols-index.html) in **qtjambi-quickcontrols2-5.15.jar**
 * [QtQuickWidgets](https://doc.qt.io/qt-5/qtquickwidgets-module.html) in **qtjambi-quickwidgets-5.15.jar**
 * [QtRemoteObjects](https://doc.qt.io/qt-5/qtremoteobjects-index.html#qt-remote-objects) in **qtjambi-remoteobjects-5.15.jar**
 * [QtScript](https://doc.qt.io/qt-5/qtscript-index.html) in **qtjambi-script-5.15.jar**
@@ -78,9 +85,7 @@ Following Qt modules are available in QtJambi:
 * [QtSensors](https://doc.qt.io/qt-5/qtsensors-index.html) in **qtjambi-sensors-5.15.jar**
 * [QtSerialBus](https://doc.qt.io/qt-5/qtserialbus-index.html) in **qtjambi-serialbus-5.15.jar**
 * [QtSerialPort](https://doc.qt.io/qt-5/qtserialport-index.html) in **qtjambi-serialport-5.15.jar**
-* [QtSql](https://doc.qt.io/qt-5/qtsql-index.html) in **qtjambi-sql-5.15.jar**
 * [QtSvg](https://doc.qt.io/qt-5/qtsvg-index.html) in **qtjambi-svg-5.15.jar**
-* [QtTest](https://doc.qt.io/qt-5/qttest-index.html) in **qtjambi-test-5.15.jar**
 * [QtTextToSpeech](https://doc.qt.io/qt-5/qtspeech-index.html) in **qtjambi-texttospeech-5.15.jar**
 * [QtWebChannel](https://doc.qt.io/qt-5/qtwebchannel-index.html) in **qtjambi-webchannel-5.15.jar**
 * [QtWebEngine](https://doc.qt.io/qt-5/qtwebengine-index.html) in **qtjambi-webengine-5.15.jar**
@@ -90,9 +95,15 @@ Following Qt modules are available in QtJambi:
 * [QtWebView](https://doc.qt.io/qt-5/qtwebview-index.html) in **qtjambi-webview-5.15.jar**
 * [QtXml](https://doc.qt.io/qt-5/qtxml-index.html) in **qtjambi-xml-5.15.jar**
 * [QtXmlPatterns](https://doc.qt.io/qt-5/qtxmlpatterns-index.html) in **qtjambi-xmlpatterns-5.15.jar**
+
+### Platform Dependent Features
+
 * [QtMacExtras](https://doc.qt.io/qt-5/qtmacextras-index.html) in **qtjambi-macextras-5.15.jar**
 * [QtWinExtras](https://doc.qt.io/qt-5/qtwinextras-index.html) in **qtjambi-winextras-5.15.jar**
 * [QtX11Extras](https://doc.qt.io/qt-5/qtx11extras-index.html) in **qtjambi-x11extras-5.15.jar**
+
+### Qt3D
+
 * [Qt3DCore](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dcore-5.15.jar**
 * [Qt3DRender](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3drender-5.15.jar**
 * [Qt3DAnimation](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3danimation-5.15.jar**
