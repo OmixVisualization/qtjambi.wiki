@@ -2,3 +2,26 @@
 
 Add '''qtjambi-5.15.jar''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
+Create a file '''Test.java''' containing the following code:
+<source lang="java">
+import io.qt.widgets.*;
+public class Test {
+	public static void main(String[] args) {
+		QApplication.initialize(args);
+		QMessageBox.information(null, "QtJambi", "Hello World!");
+		QApplication.shutdown();
+	}
+}
+</source>
+
+Compile the file:
+
+<source lang="shell">
+javac -cp qtjambi-5.15.jar Test.java
+</source>
+
+Execute the example program:
+
+<source lang="shell">
+java -cp qtjambi-5.15.jar;qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
+</source>
