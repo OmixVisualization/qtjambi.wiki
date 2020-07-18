@@ -55,50 +55,50 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 Following Qt modules are available in QtJambi:
 
-* [QtCore](https://doc.qt.io/qt-5/qtcore-index.html), [QtGui](https://doc.qt.io/qt-5/qtgui-index.html) and [QtWidgets](https://doc.qt.io/qt-5/qtwidgets-index.html) in **qtjambi-5.15.jar**
+* [QtCore](https://doc.qt.io/qt-5/qtcore-index.html), [QtGui](https://doc.qt.io/qt-5/qtgui-index.html), [QtWidgets](https://doc.qt.io/qt-5/qtwidgets-index.html) and [Platform Headers](https://doc.qt.io/qt-5/qtplatformheaders-index.html) in **qtjambi-5.15.jar**
 * [QtBluetooth](https://doc.qt.io/qt-5/qtbluetooth-index.html) in **qtjambi-bluetooth-5.15.jar**
-* **qtjambi-concurrent-5.15.jar**
-* **qtjambi-dbus-5.15.jar**
-* **qtjambi-gamepad-5.15.jar**
-* **qtjambi-help-5.15.jar**
-* **qtjambi-location-5.15.jar**
-* **qtjambi-macextras-5.15.jar**
-* **qtjambi-multimedia-5.15.jar**
-* **qtjambi-network-5.15.jar**
-* **qtjambi-networkauth-5.15.jar**
-* **qtjambi-positioning-5.15.jar**
-* **qtjambi-printsupport-5.15.jar**
-* **qtjambi-qml-5.15.jar**
-* **qtjambi-qt3danimation-5.15.jar**
-* **qtjambi-qt3dcore-5.15.jar**
-* **qtjambi-qt3dextras-5.15.jar**
-* **qtjambi-qt3dinput-5.15.jar**
-* **qtjambi-qt3dlogic-5.15.jar**
-* **qtjambi-qt3dquick-5.15.jar**
-* **qtjambi-qt3dquickextras-5.15.jar**
-* **qtjambi-qt3dquickscene2d-5.15.jar**
-* **qtjambi-qt3drender-5.15.jar**
-* **qtjambi-quick-5.15.jar**
-* **qtjambi-quickcontrols2-5.15.jar**
-* **qtjambi-quickwidgets-5.15.jar**
-* **qtjambi-remoteobjects-5.15.jar**
-* **qtjambi-script-5.15.jar**
-* **qtjambi-scripttools-5.15.jar**
-* **qtjambi-scxml-5.15.jar**
-* **qtjambi-sensors-5.15.jar**
-* **qtjambi-serialbus-5.15.jar**
-* **qtjambi-serialport-5.15.jar**
-* **qtjambi-sql-5.15.jar**
-* **qtjambi-svg-5.15.jar**
-* **qtjambi-test-5.15.jar**
-* **qtjambi-texttospeech-5.15.jar**
-* **qtjambi-webchannel-5.15.jar**
-* **qtjambi-webengine-5.15.jar**
-* **qtjambi-webenginecore-5.15.jar**
-* **qtjambi-webenginewidgets-5.15.jar**
-* **qtjambi-websockets-5.15.jar**
-* **qtjambi-webview-5.15.jar**
-* **qtjambi-winextras-5.15.jar**
-* **qtjambi-x11extras-5.15.jar**
-* **qtjambi-xml-5.15.jar**
-* **qtjambi-xmlpatterns-5.15.jar**
+* [QtConcurrent](https://doc.qt.io/qt-5/qtconcurrent-index.html) in **qtjambi-concurrent-5.15.jar**
+* [QtDBus](https://doc.qt.io/qt-5/qtdbus-index.html) in **qtjambi-dbus-5.15.jar**
+* [QtGamepad](https://doc.qt.io/qt-5/qtgamepad-index.html) in **qtjambi-gamepad-5.15.jar**
+* [QtHelp](https://doc.qt.io/qt-5/qthelp-index.html) in **qtjambi-help-5.15.jar**
+* [QtLocation](https://doc.qt.io/qt-5/qtlocation-index.html) in **qtjambi-location-5.15.jar**
+* [QtMacExtras](https://doc.qt.io/qt-5/qtmacextras-index.html) in **qtjambi-macextras-5.15.jar**
+* [QtMultimedia](https://doc.qt.io/qt-5/qtmultimedia-index.html) and [QtMultimediaWidgets](https://doc.qt.io/qt-5/qtmultimediawidgets-index.html) in **qtjambi-multimedia-5.15.jar**
+* [QtNetwork](https://doc.qt.io/qt-5/qtnetwork-index.html) in **qtjambi-network-5.15.jar**
+* [QtNetworkAuth](https://doc.qt.io/qt-5/qtnetworkauth-index.html) in **qtjambi-networkauth-5.15.jar**
+* [QtPositioning](https://doc.qt.io/qt-5/qtpositioning-index.html) in **qtjambi-positioning-5.15.jar**
+* [QtPrintSupport](https://doc.qt.io/qt-5/qtprintsupport-index.html) in **qtjambi-printsupport-5.15.jar**
+* []() in **qtjambi-qml-5.15.jar**
+* []() in **qtjambi-qt3danimation-5.15.jar**
+* []() in **qtjambi-qt3dcore-5.15.jar**
+* []() in **qtjambi-qt3dextras-5.15.jar**
+* []() in **qtjambi-qt3dinput-5.15.jar**
+* []() in **qtjambi-qt3dlogic-5.15.jar**
+* []() in **qtjambi-qt3dquick-5.15.jar**
+* []() in **qtjambi-qt3dquickextras-5.15.jar**
+* []() in **qtjambi-qt3dquickscene2d-5.15.jar**
+* []() in **qtjambi-qt3drender-5.15.jar**
+* []() in **qtjambi-quick-5.15.jar**
+* []() in **qtjambi-quickcontrols2-5.15.jar**
+* []() in **qtjambi-quickwidgets-5.15.jar**
+* []() in **qtjambi-remoteobjects-5.15.jar**
+* []() in **qtjambi-script-5.15.jar**
+* []() in **qtjambi-scripttools-5.15.jar**
+* []() in **qtjambi-scxml-5.15.jar**
+* []() in **qtjambi-sensors-5.15.jar**
+* []() in **qtjambi-serialbus-5.15.jar**
+* []() in **qtjambi-serialport-5.15.jar**
+* []() in **qtjambi-sql-5.15.jar**
+* []() in **qtjambi-svg-5.15.jar**
+* []() in **qtjambi-test-5.15.jar**
+* []() in **qtjambi-texttospeech-5.15.jar**
+* []() in **qtjambi-webchannel-5.15.jar**
+* []() in **qtjambi-webengine-5.15.jar**
+* []() in **qtjambi-webenginecore-5.15.jar**
+* []() in **qtjambi-webenginewidgets-5.15.jar**
+* []() in **qtjambi-websockets-5.15.jar**
+* []() in **qtjambi-webview-5.15.jar**
+* []() in **qtjambi-winextras-5.15.jar**
+* []() in **qtjambi-x11extras-5.15.jar**
+* []() in **qtjambi-xml-5.15.jar**
+* []() in **qtjambi-xmlpatterns-5.15.jar**
