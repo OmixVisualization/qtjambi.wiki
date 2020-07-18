@@ -50,3 +50,55 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 * Find unit test results here: `build/tests/TestResults-release`
 
 * Finally, find all Java libraries in directory `jars` and all native libraries in `platform-output`.
+
+## QtJambi Modules
+
+Following Qt modules are available in QtJambi:
+
+* [QtCore](https://doc.qt.io/qt-5/qtcore-index.html), [QtGui](https://doc.qt.io/qt-5/qtgui-index.html) and [QtWidgets](https://doc.qt.io/qt-5/qtwidgets-index.html) in **qtjambi-5.15.jar**
+* [QtBluetooth](https://doc.qt.io/qt-5/qtbluetooth-index.html) in **qtjambi-bluetooth-5.15.jar**
+* **qtjambi-concurrent-5.15.jar**
+* **qtjambi-dbus-5.15.jar**
+* **qtjambi-gamepad-5.15.jar**
+* **qtjambi-help-5.15.jar**
+* **qtjambi-location-5.15.jar**
+* **qtjambi-macextras-5.15.jar**
+* **qtjambi-multimedia-5.15.jar**
+* **qtjambi-network-5.15.jar**
+* **qtjambi-networkauth-5.15.jar**
+* **qtjambi-positioning-5.15.jar**
+* **qtjambi-printsupport-5.15.jar**
+* **qtjambi-qml-5.15.jar**
+* **qtjambi-qt3danimation-5.15.jar**
+* **qtjambi-qt3dcore-5.15.jar**
+* **qtjambi-qt3dextras-5.15.jar**
+* **qtjambi-qt3dinput-5.15.jar**
+* **qtjambi-qt3dlogic-5.15.jar**
+* **qtjambi-qt3dquick-5.15.jar**
+* **qtjambi-qt3dquickextras-5.15.jar**
+* **qtjambi-qt3dquickscene2d-5.15.jar**
+* **qtjambi-qt3drender-5.15.jar**
+* **qtjambi-quick-5.15.jar**
+* **qtjambi-quickcontrols2-5.15.jar**
+* **qtjambi-quickwidgets-5.15.jar**
+* **qtjambi-remoteobjects-5.15.jar**
+* **qtjambi-script-5.15.jar**
+* **qtjambi-scripttools-5.15.jar**
+* **qtjambi-scxml-5.15.jar**
+* **qtjambi-sensors-5.15.jar**
+* **qtjambi-serialbus-5.15.jar**
+* **qtjambi-serialport-5.15.jar**
+* **qtjambi-sql-5.15.jar**
+* **qtjambi-svg-5.15.jar**
+* **qtjambi-test-5.15.jar**
+* **qtjambi-texttospeech-5.15.jar**
+* **qtjambi-webchannel-5.15.jar**
+* **qtjambi-webengine-5.15.jar**
+* **qtjambi-webenginecore-5.15.jar**
+* **qtjambi-webenginewidgets-5.15.jar**
+* **qtjambi-websockets-5.15.jar**
+* **qtjambi-webview-5.15.jar**
+* **qtjambi-winextras-5.15.jar**
+* **qtjambi-x11extras-5.15.jar**
+* **qtjambi-xml-5.15.jar**
+* **qtjambi-xmlpatterns-5.15.jar**
