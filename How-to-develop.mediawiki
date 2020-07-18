@@ -16,12 +16,19 @@ public class Test {
 
 Compile the file:
 
-<source lang="shell">
-javac -cp qtjambi-5.15.jar Test.java
+<source lang="powershell">
+javac -cp QtJambi\jars\qtjambi-5.15.jar Test.java
 </source>
 
 Execute the example program:
 
-<source lang="shell">
-java -cp qtjambi-5.15.jar;qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
+<source lang="powershell">
+java -cp QtJambi\jars\qtjambi-5.15.jar;QtJambi\jars\qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
 </source>
+
+Alternatively, specify the location of Qt and QtJambi libraries as java library path:
+
+<source lang="powershell">
+java -cp QtJambi\jars\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\build\platform-output\lib Test
+</source>
+
