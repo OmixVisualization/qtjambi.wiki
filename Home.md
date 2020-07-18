@@ -1,1 +1,3 @@
-Welcome to the qtjambi5 wiki!
+Welcome to the QtJambi wiki!
+
+[How to build QtJambi](How-to-build)
