@@ -184,9 +184,13 @@ this.sizeChanged.connect(this::onSizeChanged);
 </source>
 
 <code>QNoSuchSignalException</code> is thrown if textually specified signal can not be found.
+
 <code>QNoSuchSlotException</code> is thrown if textually specified slot can not be found.
+
 <code>QMisfittingSignatureException</code> is thrown if signal and slot have incompatible arguments.
+
 If the connected method is not invokable <code>QBlockedSlotException</code> is thrown.
+
 
 Emitting a signal in Java is done by the signal's <code>emit()</code> method. Private methods can only be emitted within their declaring classes:
 
