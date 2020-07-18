@@ -1,5 +1,7 @@
 = How to develop Qt in Java =
 
+== First Example Application ==
+
 Add '''qtjambi-5.15.jar''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
 Create a file '''Test.java''' containing the following code:
@@ -31,4 +33,56 @@ Alternatively, specify the location of Qt and QtJambi libraries as java library 
 <source lang="powershell">
 java -cp QtJambi\jars\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\build\platform-output\lib Test
 </source>
+
+In general, you can start learning how to use Qt in Java [as it is introduced for C++](https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications). There are a couple of specifics for QtJambi that are introduced below.
+
+== Characteristics of QtJambi ==
+
+=== Initializing Qt ===
+
+Initializing Qt in C++ is done by creating an instance of QCoreApplication (or QGuiApplication/QApplication):
+<source lang="c++">
+// main method in C++
+int main(int argc, char* argv[]){
+	QApplication app(argc, argv);
+	return app.exec();
+	// finally, app is deleted when leaving scope
+}
+</source>
+
+However, in Java you simply call the static methods initialize(args) in the beginning of the main method and shutdown() when leaving the main method.
+Also exec() is static.
+
+<source lang="Java">
+// main method in Java
+public static void main(String[] args) {
+	QApplication.initialize(args); // creating an instance of QApplication
+	QApplication.exec();
+	QApplication.shutdown(); // deleting instance of QApplication
+}
+</source>
+
+If you want to use your custom subclass of QCoreApplication (or QGuiApplication/QApplication) call initialize(...) with constructor handle:
+
+<source lang="Java">
+import io.qt.widgets.*;
+public class MyApplication extends QApplication{
+	private MyApplication(String[] args){
+		super(args);
+	}
+	
+	public static void main(String[] args) {
+		QApplication.initialize(args, MyApplication::new); // creating an instance of MyApplication
+		QApplication.exec();
+		QApplication.shutdown(); // deleting instance of MyApplication
+	}
+}
+</source>
+
+=== Object Lifecycle ===
+
+Almost all Qt C++ object and value types have counterparts in Java. A Java object of such a Qt type is actually a wrapper for an underlying C++ object.
+The native C++ object is created immediately when the Java object is created. The C++ object exists as long as the Java object exists or it is deleted by Qt internal mechanisms. If the C++ object is deleted proir to the Java object, the Java object is ''disposed'', i.e. it does no longer provide a native resource. Calling any method on the object will throw a <kbd>QNoNativeResourcesException</kbd>. You can check if an object is disposed by <kbd>isDisposed()</kbd>. You can actively delete the native C++ object by calling <kbd>dispose()</kbd>. Usually, you don't have to care about object deletion because the Java garbage collection cares for it.
+
+
 
