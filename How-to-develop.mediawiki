@@ -188,6 +188,7 @@ this.sizeChanged.connect(this::onSizeChanged);
 * <code>QMisfittingSignatureException</code> is thrown if signal and slot have incompatible arguments.
 * If the connected method is not invokable <code>QBlockedSlotException</code> is thrown.
 
+Disconnecting signals and slots works analogous with <code>disconnect()</code>.
 
 Emitting a signal in Java is done by the signal's <code>emit()</code> method. Private methods can only be emitted within their declaring classes:
 
