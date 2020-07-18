@@ -90,3 +90,15 @@ You can actively delete the native C++ object by calling <code>dispose()</code>.
 
 QObject parenthood avoids the garbage collection to delete the child objects of a parent even if no more references to a child exist in Java. 
 
+=== QObject and QMetaObject ===
+
+By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods. Basically, all non-static methods in the new class are considered to be invokable by Qt. You can avoid this by annotating the method with <code>@QtUninvokable</code>. On the other hand, static methods and constructors can be made invokable with annotation <code>@QtInvokable</code>.
+
+<source lang="Java">
+@QtUninvokable
+private void analyze() {
+}
+</source>
+
+QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
+
