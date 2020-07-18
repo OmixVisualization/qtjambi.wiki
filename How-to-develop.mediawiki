@@ -82,7 +82,7 @@ public class MyApplication extends QApplication{
 === Object Lifecycle ===
 
 Almost all Qt C++ object and value types have counterparts in Java. A Java object of such a Qt type is actually a wrapper for an underlying C++ object.
-The native C++ object is created immediately when the Java object is created. The C++ object exists as long as the Java object exists or it is deleted by Qt internal mechanisms. If the C++ object is deleted proir to the Java object, the Java object is ''disposed'', i.e. it does no longer provide a native resource. Calling any method on the object will throw a <kbd>QNoNativeResourcesException</kbd>. You can check if an object is disposed by <kbd>isDisposed()</kbd>. You can actively delete the native C++ object by calling <kbd>dispose()</kbd>. Usually, you don't have to care about object deletion because the Java garbage collection cares for it.
+The native C++ object is created immediately when the Java object is created. The C++ object exists as long as the Java object exists or it is deleted by Qt internal mechanisms. If the C++ object is deleted proir to the Java object, the Java object is ''disposed'', i.e. it does no longer provide a native resource. Calling any method on the object will throw a <code>QNoNativeResourcesException</code>. You can check if an object is disposed by <code>isDisposed()</code>. You can actively delete the native C++ object by calling <code>dispose()</code>. Usually, you don't have to care about object deletion because the Java garbage collection cares for it.
 
-
+QObject parenthood avoids the garbage collection to delete the child objects of a parent even if no more references to a child exist in Java. 
 
