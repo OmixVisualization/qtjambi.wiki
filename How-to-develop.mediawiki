@@ -124,7 +124,7 @@ public slots:
 	void onSizeChanged(const QSize& size);
 </source>
 
-In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguemnts.
+In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
 
 <source lang="java">
 // defining signals in Java
@@ -188,3 +188,20 @@ this.emit(this.sizeChanged, new QSize(3,5));
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
 
+All features supported by [[https://doc.qt.io/qt-5/properties.html|Qt properties]] are also available in QtJambi:
+
+<source lang="java">
+@QtPropertyNotify(name="text")
+public final Signal1<String> textChanged = new Signal1<>();
+
+@QtPropertyReader(name="text")
+public final String text(){...}
+
+@QtPropertyWriter(name="text")
+public final void setText(String text){...}
+
+@QtPropertyResetter(name="text")
+public final void clearText(){...}
+</source>
+
+...creates a property "text" with reader, writer, resetter and notify signal.
