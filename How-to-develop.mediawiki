@@ -1,4 +1,4 @@
 = How to develop Qt in Java =
 
-Add **qtjambi-5.15.jar** to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
+Add '''qtjambi-5.15.jar''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
