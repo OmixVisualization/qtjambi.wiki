@@ -86,6 +86,8 @@ In these methods, C++ primitive types are mapped to the corresponding Java primi
 
 The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
 
+The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+
 === Object Lifecycle ===
 
 A Java object of any Qt type is actually a wrapper for an underlying C++ object.
