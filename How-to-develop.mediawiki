@@ -122,27 +122,29 @@ Signals in C++ are methods prefixed by the key word <code>signals</code>.
 signals:
 	void stateChanged();
 	void textChanged(const QString& text);
-	void sizeChanged(const QSize& size, QPrivateSignal);
+	void lengthChanged(int length, QPrivateSignal);
 
 // defining slots
 public slots:
 	void onStatechanged();
 	void onTextChanged(const QString& text);
-	void onSizeChanged(const QSize& size);
+	void onLengthChanged(int length);
 </source>
 
 In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
+For private signals use the type <code>PrivateSignalN</code>. The arguments of the signal are given as generic type arguments.
+Java does not allow primitive types (i.e. <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>, <code>float</code>, <code>double</code> and <code>boolean</code>) as generic type arguments. If you want to specify a primitive type as signal argument use the boxed Java type (one of <code>Byte</code>, <code>Short</code>, <code>Integer</code>, <code>Long</code>, <code>Character</code>, <code>Float</code>, <code>Double</code> and <code>Boolean</code>) annotated with <code>@QtPrimitiveType</code>.
 
 <source lang="java">
 // defining signals in Java
 public final Signal0 stateChanged = new Signal0();
 public final Signal1<String> textChanged = new Signal1<>();
-public final PrivateSignal1<QSize> sizeChanged = new PrivateSignal1<>();
+public final PrivateSignal1<@QtPrimitiveType Integer> lengthChanged = new PrivateSignal1<>();
 
 // defining slots
 void onStatechanged(){}
 void onTextChanged(String text){}
-void onSizeChanged(QSize size){}
+void onLengthChanged(int length){}
 </source>
 
 Creating signal-slot connections in C++ is done with <code>QObject::connect(...)</code>:
@@ -151,12 +153,12 @@ Creating signal-slot connections in C++ is done with <code>QObject::connect(...)
 // connecting signals in C++
 QObject::connect(this, SIGNAL(statechanged()), this, SLOT(onStatechanged()));
 QObject::connect(this, SIGNAL(textChanged(QString)), this, SLOT(onTextChanged(QString)));
-QObject::connect(this, SIGNAL(sizeChanged(QSize)), this, SLOT(onSizeChanged(QSize)));
+QObject::connect(this, SIGNAL(lengthChanged(int)), this, SLOT(onLengthChanged(int)));
 
 // connecting signals in C++ with function pointers
 QObject::connect(this, ObjectType::statechanged, this, ObjectType::onStatechanged);
 QObject::connect(this, ObjectType::textChanged, this, ObjectType::onTextChanged);
-QObject::connect(this, ObjectType::sizeChanged, this, ObjectType::onSizeChanged);
+QObject::connect(this, ObjectType::lengthChanged, this, ObjectType::onLengthChanged);
 </source>
 
 In Java, you can use the connect method of QObject or alternatively the connect method of the signal directly:
@@ -165,22 +167,22 @@ In Java, you can use the connect method of QObject or alternatively the connect 
 // connecting signals in Java textual
 QObject.connect(this, "statechanged()", this, "onStatechanged()");
 QObject.connect(this, "textChanged(String)", this, "onTextChanged(String)");
-QObject.connect(this, "sizeChanged(QSize)", this, "onSizeChanged(QSize)");
+QObject.connect(this, "lengthChanged(int)", this, "onLengthChanged(int)");
 
 // alternatively
 this.statechanged.connect(this, "onStatechanged()");
 this.textChanged.connect(this, "onTextChanged(String)");
-this.sizeChanged.connect(this, "onSizeChanged(QSize)");
+this.lengthChanged.connect(this, "onLengthChanged(int)");
 
 // connecting signals in Java with method references
 QObject.connect(this.statechanged, this::onStatechanged);
 QObject.connect(this.textChanged, this::onTextChanged);
-QObject.connect(this.sizeChanged, this::onSizeChanged);
+QObject.connect(this.lengthChanged, this::onLengthChanged);
 
 // alternatively
 this.statechanged.connect(this::onStatechanged);
 this.textChanged.connect(this::onTextChanged);
-this.sizeChanged.connect(this::onSizeChanged);
+this.lengthChanged.connect(this::onLengthChanged);
 </source>
 
 * <code>QNoSuchSignalException</code> is thrown if textually specified signal can not be found.
