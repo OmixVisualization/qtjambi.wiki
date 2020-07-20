@@ -270,3 +270,36 @@ QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons
 == Internationalization ==
 
 [https://doc.qt.io/qt-5/internationalization.html Qt's internationalization] mechanism is completely supported by QtJambi. Simply embed all UI texts by <code>tr(...)</code> as introduced [https://doc.qt.io/qt-5/i18n-source-translation.html here]. 
+
+<source lang="java">
+QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons/newFile.png"), tr("New File"));
+</source>
+
+Use Qt's <code>lupdate</code> tool to extract all UI text from source code. Therfore, create a *.pro file listing all Java source code paths as it is exemplified below:
+
+'''files.pro''' containing
+<source>
+SOURCES = com/myapplication/MyApplication.java \
+          com/myapplication/MainWindow.java \
+          com/myapplication/UserDialog.java
+</source>
+
+Then, call <code>lupdate</code>: 
+<source lang="powershell">
+lupdate files.pro -ts com/myapplication/translations/app_de.ts
+</source>
+
+The next step is to open the file <code>com/myapplication/translations/app_de.ts</code> in '''Qt Linguist''' and translate the UI texts entry by entry.
+Thereafter, use <code>lrelease</code> to create the binary file containing the translations:
+<source lang="powershell">
+lrelease com/myapplication/translations/app_de.ts -qm com/myapplication/translations/app_de.qm
+</source>
+
+Install the required translation at runtime by loading the corresponding qm file from classpath:
+<source lang="java">
+QTranslator translator = new QTranslator();
+translator.load("classpath:com/myapplication/translations/app_de.qm");
+QCoreApplication.installTranslator(translator);
+</source>
+
+
