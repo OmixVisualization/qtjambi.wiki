@@ -34,7 +34,7 @@ Alternatively, specify the location of Qt and QtJambi libraries as java library 
 java -cp QtJambi\jars\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\build\platform-output\lib Test
 </source>
 
-In general, you can start learning how to use Qt in Java [as it is introduced for C++](https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications). There are a couple of specifics for QtJambi that are introduced below.
+In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced below.
 
 == Characteristics of QtJambi ==
 
