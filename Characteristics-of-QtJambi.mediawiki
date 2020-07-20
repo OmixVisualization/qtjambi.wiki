@@ -165,6 +165,7 @@ this.lengthChanged.connect(this::onLengthChanged);
 * <code>QNoSuchSlotException</code> is thrown if textually specified slot can not be found.
 * <code>QUninvokableSlotException</code> is thrown if specified slot is not invokable.
 * <code>QMisfittingSignatureException</code> is thrown if signal and slot have incompatible arguments.
+*:It rare cases, it might be necessary to define value type arguments as pointer or reference to make signal and slot signatures compatible. Therfore, use the annotations <code>@QtPointerType</code> and <code>@QtReferenceType</code>.
 
 Disconnecting signals and slots works analogous with <code>disconnect()</code>.
 
