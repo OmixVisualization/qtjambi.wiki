@@ -335,8 +335,33 @@ QThread javaThreadAsQt = QThread.thread(javaThread);
 Thread qtThreadAsJava = qtThread.javaThread();
 </source>
 
-; Remark:
-: The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
+; Remarks:
+: * The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
+: * The Java thread features ''uncaught exception handler'', ''context class loader'', ''thread group'' and thread name are made available in <code>QThread</code>. 
+
+=== Thread Synchronization ===
+
+QtJambi does not provide the following Qt classes for thread synchronization and atomic memory access:
+* <code>QAtomicInteger</code>,
+* <code>QAtomicPointer</code>,
+* <code>QMutex</code>,
+* <code>QReadWriteLock</code>,
+* <code>QSemaphore</code>,
+* <code>QWaitCondition</code>
+* and corresponding locker classes.
+Please, use Java built-in features for thread synchronization and atomic memory access.
+
+=== Thread Affinity ===
+
+[https://doc.qt.io/qt-5/threads-qobject.html QObjects are thread-affine], i.e every <code>QObject</code> is associated to the <code>QThread</code> it was created in (or moved to) and signals and events of such an object can only run by the associated thread. Thus, using a <code>QObject</code> from outside its own thread may cause a <code>QThreadAffinityException</code> to be thrown.
+
+If you need to use a method of a QObject from another thread, use the meta-object system instead:
+
+<source lang="java">
+QComboBox comboBox = ...
+QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
+</source>
+
 
 == Resource System ==
 
