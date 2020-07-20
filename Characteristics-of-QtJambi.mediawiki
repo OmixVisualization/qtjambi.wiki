@@ -77,6 +77,11 @@ QtJambi provides wrappers to all of these types, however, these wrappers are onl
 
 QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> inherits <code>java.util.List</code> and <code>QMap</code> inherits <code>java.util.Map</code>.
 
+=== QVariant ===
+
+The generic Qt type <code>QVariant</code> is directly mapped to <code>java.lang.Object</code>. However, the Java class <code>QVariant</code> provides
+static conversion methods from <code>Object</code> to primitives and typical Qt value types.
+
 == Object Lifecycle ==
 
 A Java object of any Qt type is actually a wrapper for an underlying C++ object.
