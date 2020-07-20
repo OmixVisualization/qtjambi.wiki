@@ -44,11 +44,13 @@ public class MyApplication extends QApplication{
 == Qt Types and Java Types ==
 
 Almost all Qt C++ object and value types have counterparts in Java. The Java classes provide all methods of the native Qt classes.
-In these methods, C++ primitive types are mapped to the corresponding Java primitive types. All unsigned types are used as signed Java types.
+In these methods, C++ primitive types are mapped to the corresponding Java primitive types. Since Java does not support unsigned integers all unsigned types are used as signed Java types.
 
 The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
 
 The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+
+Java does not support constant types (const), C-pointers (*) or C-references (&). All constant reference types are used as value copies and all pointer types are used as Java reference types: <code>const QSize& size</code> is <code>QSize size</code> and <code>QGraphicsItem* item</code> is <code>QGraphicsItem item</code> in Java.
 
 == Object Lifecycle ==
 
@@ -200,3 +202,12 @@ Further annotations reflect the corresponding features of Qt properties:
 * <code>@QtPropertyUser</code>
 * <code>@QtPropertyConstant</code>
 * <code>@QtPropertyDesignable</code>
+
+=== Dynamic Member Access ===
+
+The classes defined in Java are fully compatible with Qt's [https://doc.qt.io/qt-5/metaobjects.html meta-object system].
+All Java defined subclasses of <code>QObject</code> provide corresponding <code>QMetaObject</code>s giving access to signals, invokable methods and properties. <code>QMetaObject.forType(type)</code> provides meta-objects for any Java class even for non-<code>QObject</code> types.
+
+By using meta-objects, it is also possible to access native objects whose classes are not public API.
+
+
