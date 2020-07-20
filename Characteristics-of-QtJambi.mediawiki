@@ -54,6 +54,9 @@ Java does not support constant types (<code>const</code>), C-pointers (<code>*</
 
 All occurences of call-by-reference or call-by-value-pointer in Qt are represented in QtJambi as wrapped return values.
 
+For example, the <code>QClipboard</code> C++-method <code>QString text(QString &subtype, QClipboard::Mode) const</code> where subtype is method input as well as possible method output, is represented in Java by <code>public final QClipboard.Text text(String subtype, QClipboard.Mode mode)</code> whereas 
+<code>QClipboard.Text</code> provides <code>text</code> and <code>subtype</code> as public member fields.
+
 == Object Lifecycle ==
 
 A Java object of any Qt type is actually a wrapper for an underlying C++ object.
