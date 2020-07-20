@@ -259,10 +259,14 @@ if(internalObject.inherits(QPaintDevice.class)){
 == Resource System ==
 
 Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
-You can use this mechanism also in Java, however, compiled-in resources are not available.
+You can use this mechanism also in Java, however, using resources in compiled-in manner is not possible. You should deliver your rcc resource files along with your Java program or pack it into your jar files.
 
-Alternatively, you can store your icons directly in a Java package and access it from classpath:
+Alternatively, you can store your icons (and other resources) directly in a Java package and access it from classpath:
 
 <source lang="java">
 QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons/newFile.png"), "New File");
 </source>
+
+== Internationalization ==
+
+[https://doc.qt.io/qt-5/internationalization.html Qt's internationalization] mechanism is completely supported by QtJambi. Simply embed all UI texts by <code>tr(...)</code> as introduced [https://doc.qt.io/qt-5/i18n-source-translation.html here]. 
