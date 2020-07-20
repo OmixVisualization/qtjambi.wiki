@@ -217,4 +217,20 @@ All Java defined subclasses of <code>QObject</code> provide corresponding <code>
 
 By using meta-objects, it is also possible to access native objects whose classes are not public API.
 
+<source lang="java">
+QObject internalObject = ...
+QMetaObject internalType = internalObject.metaObject();
+
+// dynamically connecting to signal
+internalType.findSignal(internalObject, "orientationChanged", Qt.Orientation.class).connect(this::onOrientationChanged);
+
+// dynamically calling method
+QMetaMethod changeOrientation = internalType.method("changeOrientation", Qt.Orientation.class);
+changeOrientation.invoke(internalObject, Qt.Orientation.Horizontal);
+
+// dynamically casting to interface type
+if(internalObject.inherits(QPaintDevice.class)){
+	QPaintDevice paintDevice = internalType.cast(internalObject, QPaintDevice.class);
+}
+</source>
 
