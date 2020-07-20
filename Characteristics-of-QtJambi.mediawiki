@@ -355,13 +355,126 @@ Please, use Java built-in features for thread synchronization and atomic memory 
 
 [https://doc.qt.io/qt-5/threads-qobject.html QObjects are thread-affine], i.e every <code>QObject</code> is associated to the <code>QThread</code> it was created in (or moved to) and signals and events of such an object can only run by the associated thread. Thus, using a <code>QObject</code> from outside its own thread may cause a <code>QThreadAffinityException</code> to be thrown.
 
-If you need to use a method of a QObject from another thread, use the meta-object system instead:
+If you need to use a method of a <code>QObject</code> from another thread, use the meta-object system instead:
 
 <source lang="java">
 QComboBox comboBox = ...
 QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
 </source>
 
+== Interfaces ==
+
+The Qt type system provides many interfaces, i.e. C++ classes with pure virtual functions that are intended to be implemented in a multi-inheritance context. For instance, the type <code>QPaintDevice</code> is implemented by the <code>QObject</code> subclass <code>QWidget</code> as well as by 
+the value type <code>QPixmap</code>. QtJambi provides these Qt interface classes as Java interfaces. You can use these interfaces in the same degree of freedom as any other Java interface:
+
+<source lang="java">
+QRunnable runnable;
+
+// creating annonymous class
+runnable = new QRunnable(){
+	@Override
+	public void run() {}
+};
+
+// using lambda expression
+runnable = ()->{};
+
+// creating a custom class
+class MyRunnable implements QRunnable{
+	@Override
+	public void run() {}
+}
+runnable = new MyRunnable();
+
+// implementing the interface as subtype
+class MyRunnableWidget extends QWidget implements QRunnable{
+	@Override
+	public void run() {}
+}
+runnable = new MyRunnableWidget();
+</source>
+
+In the example code above, the class <code>MyRunnableWidget</code> combines a <code>QObject</code> subtype with an interface type. It is completely equivalent to a custom C++ class:
+
+<source lang="c++">
+class MyRunnableWidget : public QWidget, public QRunnable{
+	Q_OBJECT
+public: 
+	void run() override {}
+};
+</source>
+
+=== Interface Constructor Call ===
+
+Some Qt interfaces provide non-trivial constructors. Since Java interfaces cannot provide constructors, there is a workaround for constructing these interface instances:
+
+<source lang="java">
+public class MyLayoutItem implements QLayoutItem {
+	public MyLayoutItem(Qt.Alignment alignment){
+		QtUtilities.initializeNativeObject(this, 
+				QtArgument.begin(QLayoutItem.class)
+					  .add(alignment));
+	}
+	// implemented interface methods
+	// ...
+}
+</source>
+
+Here, <code>QtArgument</code> creates a stream of arguments subdivided by the implemented interface types.
+
+<source lang="java">
+public class MyLayoutItemObject extends QObject implements QLayoutItem {
+	public MyLayoutItemObject(QObject parent, Qt.Alignment alignment){
+		QtUtilities.initializeNativeObject(this, 
+				QtArgument.begin(QObject.class)
+					  .add(parent)
+					  .begin(QLayoutItem.class)
+					  .add(alignment));
+	}
+	// implemented interface methods
+	// ...
+}
+</source>
+
+=== Protected Interface Methods ===
+
+In contrast to Qt, Java interfaces do not support protected methods in interfaces.
+There are some Qt interfaces providing protected methods to be used within subtypes. To make these protected functions visible
+the generated Qtjambi source code of the interface provides suitable code snippets to access these protected members.
+
+<source lang="java">
+class MyGraphicsLayoutItem implements QGraphicsLayoutItem{
+	@QtUninvokable
+	protected void setGraphicsItem(QGraphicsItem item){
+		QGraphicsLayoutItem.MemberAccess.of(this).setGraphicsItem(item);
+	}
+
+	@QtUninvokable
+	protected void setOwnedByLayout(boolean ownedByLayout){
+		QGraphicsLayoutItem.MemberAccess.of(this).setOwnedByLayout(ownedByLayout);
+	}
+
+	@QtUninvokable
+	protected QSizeF sizeHint(Qt.SizeHint which) {
+		return sizeHint(which, new QSizeF());
+	}
+
+	@QtUninvokable
+	protected QSizeF sizeHint(Qt.SizeHint which, QSizeF constraint){
+		return new QSizeF();
+	}
+
+	//...
+}
+</source>
+
+In case, a protected interface method is pure virtual in C++, <code>QMissingVirtualOverridingException</code> is thrown at runtime when the method is missing in the custom implementation.
+
+=== Non-Virtual Interface Methods ===
+
+In contrast to Qt, methods in Java interfaces are never final and, thus, can always be implemented by subclasses.
+Some Qt interfaces provide non-virtual functions that are represented in the corresponding Java interface by non-final default methods.
+If a custom implementation of the interface implements such a non-virtual functions, <code>QNonVirtualOverridingException</code> is thrown at runtime.
 
 == Resource System ==
 
