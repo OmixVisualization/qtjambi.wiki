@@ -79,7 +79,7 @@ private void analyze() {
 
 The signal-slot mechanism in Java has a different appearance as in C++ as faced below:
 
-==== Declaration ====
+==== Declaring ====
 
 Signals in C++ are methods prefixed by the key word <code>signals</code>.
 
