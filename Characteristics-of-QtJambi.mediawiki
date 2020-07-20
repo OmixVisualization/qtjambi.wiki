@@ -540,10 +540,33 @@ lrelease com/myapplication/translations/app_de.ts -qm com/myapplication/translat
 </source>
 
 Install the required translation at runtime by loading the corresponding qm file from classpath:
+
 <source lang="java">
 QTranslator translator = new QTranslator();
 translator.load("classpath:com/myapplication/translations/app_de.qm");
 QCoreApplication.installTranslator(translator);
+</source>
+
+== QML and Java ==
+
+QtJambi makes Java and [https://doc.qt.io/qt-5/qtqml-index.html QML] fully interoperable, you can use Java-defined classes in QML and vice verca.
+
+=== Initialization ===
+
+If your Java program uses QML for creating extended UI objects, it is recommended to first initialize all Qt modules you intend to use in Qt, e.g.:
+
+<source lang="java">
+QtUtilities.initializePackage("io.qt.network");
+QtUtilities.initializePackage("io.qt.quick");
+</source>
+
+Also, it is necessary to load all Qt libraries not available as QtJambi module if you intend to use them in QML, e.g.:
+
+<source lang="java">
+QtUtilities.loadQtLibrary("QuickShapes");
+QtUtilities.loadQtLibrary("QuickTemplates2");
+QtUtilities.loadQtLibrary("QuickControls2");
+QtUtilities.loadQtLibrary("QuickParticles");
 </source>
 
 
