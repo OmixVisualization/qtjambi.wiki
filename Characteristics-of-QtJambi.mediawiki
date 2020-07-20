@@ -261,7 +261,7 @@ if(internalObject.inherits(QPaintDevice.class)){
 Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
 You can use this mechanism also in Java, however, compiled-in resources are not available.
 
-Alternatively, you can store your icons in a Java package and access it from classpath:
+Alternatively, you can store your icons directly in a Java package and access it from classpath:
 
 <source lang="java">
 QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons/newFile.png"), "New File");
