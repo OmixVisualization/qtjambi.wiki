@@ -200,6 +200,63 @@ this.textChanged.emit("new text");
 this.emit(this.sizeChanged, new QSize(3,5));
 </source>
 
+=== Overloaded Signals ===
+
+There are a couple of Qt classes providing overloaded signals, for instance, <code>QSpinBox</code> provides two "valueChanged" signals: 
+
+<source lang="c++">
+signals:
+	void valueChanged(int);
+	void valueChanged(const QString &);
+</source>
+
+In the Java type <code>QSpinBox</code> there is only one signal "valueChanged" but you need to specify its actual type with <code>overload(...)</code>:
+<source lang="java">
+QSpinBox spinBox = new QSpinBox();
+spinBox.valueChanged.overload(int.class).connect(this::onValueChanged);
+</source>
+
+=== Signals in other Contexts ===
+
+In contrast to native Qt, QtJambi allows to use the signal-slot mechanism also in any other class not being subclass of QObject. 
+Therefore, the custom class needs to implement the interfaces <code>QtSignalEmitterInterface</code> and <code>QInstanceMemberSignals</code>:
+<source lang="java">
+public class NotifyingList<T> extends ArrayList<T> 
+                              implements QtSignalEmitterInterface, QInstanceMemberSignals{
+	public final Signal1<T> added = new Signal1<>();
+
+	public boolean add(T t){
+		if(super.add(t)){
+			added.emit(t);
+			return true;
+		}
+		return false;
+	}
+}
+</source>
+
+
+If you want to define a static signal use the signal classes from <code>QStaticMemberSignals</code>:
+
+<source lang="java">
+public final static QStaticMemberSignals.Signal1<String> textChanged = new QStaticMemberSignals.Signal1<>();
+
+public static void changeText(String text){
+	textChanged.emit(text);
+}
+</source>
+
+If you want to use signals in a local context use the signal classes from <code>QDeclarableSignals</code>:
+
+<source lang="java">
+public void signalInsideMethod(){
+	QDeclarableSignals.Signal1<Integer, String> localSignal = new QDeclarableSignals.Signal1<>(String.class);
+	localSignal.connect(...);
+	localSignal.emit("test");
+}
+</source>
+
+
 === Properties ===
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
