@@ -578,3 +578,6 @@ view.setSource(QUrl.fromClassPath("com/myapplication/qml/Main.qml"));
 view.show();
 </source>
 
+=== Integrating QML and Java ===
+
+[https://doc.qt.io/qt-5/qtqml-cppintegration-topic.html In analogy to C++] you can make Java classes available to QML.
