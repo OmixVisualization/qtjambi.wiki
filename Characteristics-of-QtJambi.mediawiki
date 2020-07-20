@@ -75,6 +75,8 @@ Qt provides following container types:
 * <code>QMultiMap</code>
 QtJambi provides wrappers to all of these types, however, these wrappers are only accessors to existing native containers. You cannot create an instance of <code>QList</code> etc. in Java. Use the Java containers from <code>java.util</code> package instead. 
 
+QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> inherits <code>java.util.List</code> and <code>QMap</code> inherits <code>java.util.Map</code>.
+
 == Object Lifecycle ==
 
 A Java object of any Qt type is actually a wrapper for an underlying C++ object.
@@ -254,3 +256,13 @@ if(internalObject.inherits(QPaintDevice.class)){
 }
 </source>
 
+== Resource System ==
+
+Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
+You can use this mechanism also in Java, however, compiled-in resources are not available.
+
+Alternatively, you can store your icons in a Java package and access it from classpath:
+
+<source lang="java">
+QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons/newFile.png"), "New File");
+</source>
