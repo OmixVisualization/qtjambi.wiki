@@ -50,7 +50,7 @@ The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringR
 
 The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
 
-Java does not support constant types (const), C-pointers (*) or C-references (&). All constant reference types are used as value copies and all pointer types are used as Java reference types: <code>const QSize& size</code> is <code>QSize size</code> and <code>QGraphicsItem* item</code> is <code>QGraphicsItem item</code> in Java.
+Java does not support constant types (const), C-pointers (*) or C-references (&). All constant reference types are used as value copies and all pointer types are used as Java reference types: <code>const QSize& size</code> is <code>QSize size</code> and <code>QGraphicsItem* item</code> as well as <code>const QGraphicsItem* item</code> is <code>QGraphicsItem item</code> in Java.
 
 == Object Lifecycle ==
 
