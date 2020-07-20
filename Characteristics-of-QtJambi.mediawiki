@@ -315,6 +315,29 @@ if(internalObject.inherits(QPaintDevice.class)){
 }
 </source>
 
+== Threads ==
+
+Like Java, [https://doc.qt.io/qt-5/threads.html Qt provides extensive thread support]. In QtJambi, both perspectives on threads run in parallel. While originally in Java, every thread is represented by an instance of <code>java.lang.Thread</code>. You can start a new thread by creating a new <code>Thread</code> instance and call <code>start()</code>. Qt provides the <code>QThread</code> class for thread management, thus, by using Qtjambi you have basically the choice:
+
+<source lang="java">
+// creating a thread with Java originals:
+Thread javaThread = new Thread(()->{ ... });
+javaThread.start();
+
+// creating a thread with Qt:
+QThread qtThread = QThread.create(()->{ ... });
+qtThread.start();
+
+// get the corresponding QThread for a Java thread:
+QThread javaThreadAsQt = QThread.thread(javaThread);
+
+// get the corresponding Java thread for a QThread:
+Thread qtThreadAsJava = qtThread.javaThread();
+</source>
+
+; Remark:
+: The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
+
 == Resource System ==
 
 Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
