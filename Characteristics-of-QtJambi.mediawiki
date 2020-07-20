@@ -569,4 +569,12 @@ QtUtilities.loadQtLibrary("QuickControls2");
 QtUtilities.loadQtLibrary("QuickParticles");
 </source>
 
+Now, you can load qml code, for instance, by using <code>QQuickView</code>:
+
+<source lang="java">
+QQuickView view = new QQuickView();
+view.engine().addImportPath(QtUtilities.qtPrefix()+"/qml");
+view.setSource(QUrl.fromClassPath("com/myapplication/qml/Main.qml"));
+view.show();
+</source>
 
