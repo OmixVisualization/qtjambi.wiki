@@ -1,1 +1,202 @@
 = Characteristics of QtJambi =
+
+== Initializing Qt ==
+
+Initializing Qt in C++ is done by creating an instance of <code>QCoreApplication</code> (or <code>QGuiApplication</code>/<code>QApplication</code>):
+<source lang="c++">
+// main method in C++
+int main(int argc, char* argv[]){
+	QApplication app(argc, argv);
+	return app.exec();
+	// finally, app is deleted when leaving scope
+}
+</source>
+
+However, in Java you simply call the static methods <code>initialize(args)</code> in the beginning of the main method and <code>shutdown()</code> when leaving the main method.
+Also <code>exec()</code> is static.
+
+<source lang="Java">
+// main method in Java
+public static void main(String[] args) {
+	QApplication.initialize(args); // creating an instance of QApplication
+	QApplication.exec();
+	QApplication.shutdown(); // deleting instance of QApplication
+}
+</source>
+
+If you want to use your custom subclass of <code>QCoreApplication</code> (or <code>QGuiApplication</code>/<code>QApplication</code>) call <code>initialize(...)</code> with constructor handle:
+
+<source lang="Java">
+import io.qt.widgets.*;
+public class MyApplication extends QApplication{
+	private MyApplication(String[] args){
+		super(args);
+	}
+	
+	public static void main(String[] args) {
+		QApplication.initialize(args, MyApplication::new); // creating an instance of MyApplication
+		QApplication.exec();
+		QApplication.shutdown(); // deleting instance of MyApplication
+	}
+}
+</source>
+
+== Qt Types and Java Types ==
+
+Almost all Qt C++ object and value types have counterparts in Java. The Java classes provide all methods of the native Qt classes.
+In these methods, C++ primitive types are mapped to the corresponding Java primitive types. All unsigned types are used as signed Java types.
+
+The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
+
+The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+
+== Object Lifecycle ==
+
+A Java object of any Qt type is actually a wrapper for an underlying C++ object.
+The native C++ object is created immediately when the Java object is created. The C++ object exists as long as the Java object exists or it is deleted by Qt internal mechanisms. 
+
+If the C++ object is deleted proir to the Java object, the Java object is ''disposed'', i.e. it does no longer provide a native resource. Calling any method on the object will throw a <code>QNoNativeResourcesException</code>. You can check if an object is disposed by <code>isDisposed()</code>. 
+
+You can actively delete the native C++ object by calling <code>dispose()</code>. Usually, you don't have to care about object deletion because the Java garbage collection cares for it.
+
+QObject parenthood avoids the garbage collection to delete the child objects of a parent even if no more references to a child exist in Java. 
+
+== QObject and QMetaObject ==
+
+By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods.
+
+=== Methods ===
+
+Basically, all non-static methods in the new class are considered to be invokable by Qt. You can avoid this by annotating the method with <code>@QtUninvokable</code>. On the other hand, static methods and constructors can be made invokable with annotation <code>@QtInvokable</code>.
+
+<source lang="Java">
+@QtUninvokable
+private void analyze() {
+}
+</source>
+
+=== Signals ===
+
+The signal-slot mechanism in Java has a different appearance as in C++ as faced below:
+
+==== Declaration ====
+
+Signals in C++ are methods prefixed by the key word <code>signals</code>.
+
+<source lang="c++">
+// defining signals in C++
+signals:
+	void stateChanged();
+	void textChanged(const QString& text);
+	void lengthChanged(int length, QPrivateSignal);
+
+// defining slots
+public slots:
+	void onStatechanged();
+	void onTextChanged(const QString& text);
+	void onLengthChanged(int length);
+</source>
+
+In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
+For private signals use the type <code>PrivateSignalN</code>. The arguments of the signal are given as generic type arguments.
+Java does not allow primitive types (i.e. <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>, <code>float</code>, <code>double</code> and <code>boolean</code>) as generic 
+type arguments. If you want to specify a primitive type as signal argument use the boxed Java type (one of <code>Byte</code>, <code>Short</code>, <code>Integer</code>, <code>Long</code>, <code>Character</code>, <code>Float</code>, <code>Double</code> and <code>Boolean</code>) annotated with <code>@QtPrimitiveType</code>. <code>@QtPrimitiveType</code> denies emmitting the signal with <code>null</code> parameter.
+
+<source lang="java">
+// defining signals in Java
+public final Signal0 stateChanged = new Signal0();
+public final Signal1<String> textChanged = new Signal1<>();
+public final PrivateSignal1<@QtPrimitiveType Integer> lengthChanged = new PrivateSignal1<>();
+
+// defining slots
+void onStatechanged(){}
+void onTextChanged(String text){}
+void onLengthChanged(int length){}
+</source>
+
+==== Connecting ====
+
+Creating signal-slot connections in C++ is done with <code>QObject::connect(...)</code>:
+
+<source lang="c++">
+// connecting signals in C++
+QObject::connect(this, SIGNAL(statechanged()), this, SLOT(onStatechanged()));
+QObject::connect(this, SIGNAL(textChanged(QString)), this, SLOT(onTextChanged(QString)));
+QObject::connect(this, SIGNAL(lengthChanged(int)), this, SLOT(onLengthChanged(int)));
+
+// connecting signals in C++ with function pointers
+QObject::connect(this, ObjectType::statechanged, this, ObjectType::onStatechanged);
+QObject::connect(this, ObjectType::textChanged, this, ObjectType::onTextChanged);
+QObject::connect(this, ObjectType::lengthChanged, this, ObjectType::onLengthChanged);
+</source>
+
+In Java, you can use the connect method of QObject or alternatively the connect method of the signal directly:
+
+<source lang="java">
+// connecting signals in Java textual
+QObject.connect(this, "statechanged()", this, "onStatechanged()");
+QObject.connect(this, "textChanged(String)", this, "onTextChanged(String)");
+QObject.connect(this, "lengthChanged(int)", this, "onLengthChanged(int)");
+
+// alternatively
+this.statechanged.connect(this, "onStatechanged()");
+this.textChanged.connect(this, "onTextChanged(String)");
+this.lengthChanged.connect(this, "onLengthChanged(int)");
+
+// connecting signals in Java with method references
+QObject.connect(this.statechanged, this::onStatechanged);
+QObject.connect(this.textChanged, this::onTextChanged);
+QObject.connect(this.lengthChanged, this::onLengthChanged);
+
+// alternatively
+this.statechanged.connect(this::onStatechanged);
+this.textChanged.connect(this::onTextChanged);
+this.lengthChanged.connect(this::onLengthChanged);
+</source>
+
+* <code>QNoSuchSignalException</code> is thrown if textually specified signal can not be found.
+* <code>QNoSuchSlotException</code> is thrown if textually specified slot can not be found.
+* <code>QUninvokableSlotException</code> is thrown if specified slot is not invokable.
+* <code>QMisfittingSignatureException</code> is thrown if signal and slot have incompatible arguments.
+
+Disconnecting signals and slots works analogous with <code>disconnect()</code>.
+
+==== Emmitting ====
+
+Emitting a signal in Java is done by the signal's <code>emit()</code> method. Private methods can only be emitted within their declaring classes:
+
+<source lang="java">
+this.statechanged.emit();
+this.textChanged.emit("new text");
+this.emit(this.sizeChanged, new QSize(3,5));
+</source>
+
+=== Properties ===
+
+QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
+
+All features supported by [https://doc.qt.io/qt-5/properties.html Qt properties] are also available in QtJambi:
+
+<source lang="java">
+@QtPropertyNotify(name="text")
+public final Signal1<String> textChanged = new Signal1<>();
+
+@QtPropertyReader(name="text")
+public final String text(){...}
+
+@QtPropertyWriter(name="text")
+public final void setText(String text){...}
+
+@QtPropertyResetter(name="text")
+public final void clearText(){...}
+</source>
+
+...creates a property "text" with reader, writer, resetter and notify signal.
+
+Further annotations reflect the corresponding features of Qt properties:
+* <code>@QtPropertyRequired</code>
+* <code>@QtPropertyScriptable</code>
+* <code>@QtPropertyStored</code>
+* <code>@QtPropertyUser</code>
+* <code>@QtPropertyConstant</code>
+* <code>@QtPropertyDesignable</code>
