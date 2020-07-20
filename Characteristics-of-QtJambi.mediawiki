@@ -581,3 +581,22 @@ view.show();
 === Integrating QML and Java ===
 
 [https://doc.qt.io/qt-5/qtqml-cppintegration-topic.html In analogy to C++] you can make Java classes available to QML.
+Therefore, register the Java class as QML type:
+
+<source lang="java">
+QtQml.qmlRegisterType(MyCustomObject.class, "com.myapplication", 1, 0, "MyCustomObject");
+</source>
+
+There are two requirements for Java classes to run with QML:
+# The Java class has to subclass <code>QObject</code> or a subclass of <code>QObject</code>.
+# The Java class has to provide a declarative constructor as exemplified below:
+: <div>
+<source lang="java">
+public class MyCustomObject extends QObject{
+	@NativeAccess
+	private MyCustomObject(QDeclarativeConstructor dc) throws IllegalAccessException {
+		super(dc);
+	}
+}
+</source>
+</div>
