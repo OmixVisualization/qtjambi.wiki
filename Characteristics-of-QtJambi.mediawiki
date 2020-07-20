@@ -231,6 +231,8 @@ changeOrientation.invoke(internalObject, Qt.Orientation.Horizontal);
 // dynamically casting to interface type
 if(internalObject.inherits(QPaintDevice.class)){
 	QPaintDevice paintDevice = internalType.cast(internalObject, QPaintDevice.class);
+	// this is even possible if (internalObject instanceof QPaintDevice)==false
+	// and (QPaintDevice)internalObject leads to ClassClastException
 }
 </source>
 
