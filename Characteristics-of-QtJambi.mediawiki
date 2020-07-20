@@ -502,6 +502,8 @@ Alternatively, you can store your icons (and other resources) directly in a Java
 
 <source lang="java">
 QAction newFileAction = new QAction(new QIcon("classpath:com/myapplication/icons/newFile.png"), "New File");
+QFile cpResourceFile = new QFile("classpath:com/myapplication/icons/data.dat");
+QUrl url = QUrl.fromClassPath("com/myapplication/icons/data.dat");
 </source>
 
 == Internationalization ==
