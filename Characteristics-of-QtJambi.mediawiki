@@ -584,7 +584,7 @@ view.show();
 Therefore, register the Java class as QML type:
 
 <source lang="java">
-QtQml.qmlRegisterType(MyCustomObject.class, "com.myapplication", 1, 0, "MyCustomObject");
+QtQml.qmlRegisterType(Message.class, "com.mycompany.messaging", 1, 0, "Message");
 </source>
 
 There are two requirements for Java classes to run with QML:
@@ -592,11 +592,19 @@ There are two requirements for Java classes to run with QML:
 # The Java class has to provide a declarative constructor as exemplified below:
 : <div>
 <source lang="java">
-public class MyCustomObject extends QObject{
+public class Message extends QObject{
+	private final String author;
+	private final QDateTime creationDate;
+
 	@NativeAccess
-	private MyCustomObject(QDeclarativeConstructor dc) throws IllegalAccessException {
+	private Message(QDeclarativeConstructor dc) throws IllegalAccessException {
 		super(dc);
 	}
+	
+	public String author() { return author; }
+	public void setAuthor(String author) { this.author = author; }
+	public QDateTime creationDate() { return creationDate; }
+	public void setCreationDate(QDateTime creationDate) { this.creationDate = creationDate; }
 }
 </source>
 The <code>QDeclarativeConstructor</code> parameter is an internal constructor marker and needs to be passed through to the super constructor.
@@ -606,11 +614,11 @@ It is not allowed to call the declarative constructor of any <code>QObject</code
 This allows you to use the Java-defined type in QML:
 
 <source lang="qml">
-import com.myapplication 1.0
+import com.mycompany.messaging 1.0
 
-MyCustomObject {
-    id: customObject
-    objectName: "instance@MyCustomObject"
+Message {
+	author: "Amelie"
+	creationDate: new Date()
 }
 </source>
 
@@ -622,28 +630,44 @@ Refer to [https://doc.qt.io/qt-5/qtqml-cppintegration-definetypes.html QML C++ i
 Since Java does not support preprocessor macros, there is no automatic type registration as it is enabled for C++ projects by <code>CONFIG += qmltypes</code>. You need to register all Java classes you want to use in QML manual via <code>QtQml.qmlRegister...</code>. Alternatively, you can use the class <code>QmlTypes</code> in the Qtjambi QML utilities and prepare entire packages to be exported to QML. 
 
 <source lang="java">
-QmlTypes.registerPackage("com.myapplication", 1);
+QmlTypes.registerPackage("com.mycompany.messaging", 1);
 </source>
 
 You coud also specify the package's version by annotating the '''package-info.java''' with <code>QmlImportMajorVersion</code>:
 
 <source lang="java">
 @io.qt.qml.util.QmlImportMajorVersion(1)
-package com.myapplication;
+package com.mycompany.messaging;
 </source>
 
 In this case, register the package without specifying a version:
 
 <source lang="java">
-QmlTypes.registerPackage("com.myapplication");
+QmlTypes.registerPackage("com.mycompany.messaging");
 </source>
 
 By registering an entire package, all Java classes annotated as QML type are registered. Annotating as QML type works similar to C++ but instead of preorpcessor macros use corresponding annotations:
 
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ELEMENT QML_ELEMENT]</code> &rarr; <code>@QmlElement</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_NAMED_ELEMENT QML_NAMED_ELEMENT]</code> &rarr; <code>@QmlNamedElement(name)</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ANONYMOUS QML_ANONYMOUS]</code> &rarr; <code>@QmlAnonymous</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_INTERFACE QML_INTERFACE]</code> &rarr; <code>@QmlInterface</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_UNCREATABLE QML_UNCREATABLE]</code> &rarr; <code>@QmlUncreatable(reason)</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_SINGLETON QML_SINGLETON]</code> &rarr; <code>@QmlSingleton</code>
-* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ADDED_IN_MINOR_VERSION QML_ADDED_IN_MINOR_VERSION]</code> &rarr; <code>@QmlAddedInMinorVersion(N)</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_ELEMENT <code>QML_ELEMENT</code>] &rarr; <code>@QmlElement</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_NAMED_ELEMENT <code>QML_NAMED_ELEMENT</code>] &rarr; <code>@QmlNamedElement(name)</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_ANONYMOUS <code>QML_ANONYMOUS</code>] &rarr; <code>@QmlAnonymous</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_INTERFACE <code>QML_INTERFACE</code>] &rarr; <code>@QmlInterface</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_UNCREATABLE <code>QML_UNCREATABLE</code>] &rarr; <code>@QmlUncreatable(reason)</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_SINGLETON <code>QML_SINGLETON</code>] &rarr; <code>@QmlSingleton</code>
+* [https://doc.qt.io/qt-5/qqmlengine.html#QML_ADDED_IN_MINOR_VERSION <code>QML_ADDED_IN_MINOR_VERSION</code>] &rarr; <code>@QmlAddedInMinorVersion(N)</code>
+
+Example:
+
+<source lang="java">
+package com.mycompany.messaging;
+
+import io.qt.*;
+import io.qt.core.*;
+import io.qt.qml.*;
+import io.qt.qml.util.*;
+
+@QmlElement
+public class Message extends QObject{
+	// constructor, properties, getters and setters see above
+}
+</source>
