@@ -603,11 +603,47 @@ The <code>QDeclarativeConstructor</code> parameter is an internal constructor ma
 It is not allowed to call the declarative constructor of any <code>QObject</code> class from inside Java.
 </div>
 
+This allows you to use the Java-defined type in QML:
+
+<source lang="qml">
+import com.myapplication 1.0
+
+MyCustomObject {
+    id: customObject
+    objectName: "instance@MyCustomObject"
+}
+</source>
+
+
 The <code>QtQml</code> class also provides methods for registering singleton types or instances, uncreatable types, interface types, extended types, attached properties and so on.
 Refer to [https://doc.qt.io/qt-5/qtqml-cppintegration-definetypes.html QML C++ integration] to read more about how to use custom types in QML.
-Since Java does not support preprocessor macros, following calls have to be made instead:
-* <code>QML_ELEMENT</code>/<code>QML_NAMED_ELEMENT</code> &rarr; <code>QtQml.qmlRegisterType(...)</code>
-* <code>QML_ANONYMOUS</code> &rarr; <code>QtQml.qmlRegisterAnonymousType(...)</code>
-* <code>QML_INTERFACE</code> &rarr; <code>QtQml.qmlRegisterInterface(...)</code>
-* <code>QML_UNCREATABLE</code> &rarr; <code>QtQml.qmlRegisterUncreatableType(...)</code>
-* <code>QML_SINGLETON</code> &rarr; <code>QtQml.qmlRegisterSingletonType(...)</code>
+
+
+Since Java does not support preprocessor macros, there is no automatic type registration as it is enabled for C++ projects by <code>CONFIG += qmltypes</code>. You need to register all Java classes you want to use in QML manual via <code>QtQml.qmlRegister...</code>. Alternatively, you can use the class <code>QmlTypes</code> in the Qtjambi QML utilities and prepare entire packages to be exported to QML. 
+
+<source lang="java">
+QmlTypes.registerPackage("com.myapplication", 1);
+</source>
+
+You coud also specify the package's version by annotating the '''package-info.java''' with <code>QmlImportMajorVersion</code>:
+
+<source lang="java">
+@io.qt.qml.util.QmlImportMajorVersion(1)
+package com.myapplication;
+</source>
+
+In this case, register the package without specifying a version:
+
+<source lang="java">
+QmlTypes.registerPackage("com.myapplication");
+</source>
+
+By registering an entire package, all Java classes annotated as QML type are registered. Annotating as QML type works similar to C++ but instead of preorpcessor macros use corresponding annotations:
+
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ELEMENT QML_ELEMENT]</code> &rarr; <code>@QmlElement</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_NAMED_ELEMENT QML_NAMED_ELEMENT]</code> &rarr; <code>@QmlNamedElement(name)</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ANONYMOUS QML_ANONYMOUS]</code> &rarr; <code>@QmlAnonymous</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_INTERFACE QML_INTERFACE]</code> &rarr; <code>@QmlInterface</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_UNCREATABLE QML_UNCREATABLE]</code> &rarr; <code>@QmlUncreatable(reason)</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_SINGLETON QML_SINGLETON]</code> &rarr; <code>@QmlSingleton</code>
+* <code>[https://doc.qt.io/qt-5/qqmlengine.html#QML_ADDED_IN_MINOR_VERSION QML_ADDED_IN_MINOR_VERSION]</code> &rarr; <code>@QmlAddedInMinorVersion(N)</code>
