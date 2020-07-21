@@ -61,6 +61,10 @@ All occurences of call-by-reference or call-by-value-pointer in Qt are represent
 For example, the <code>QClipboard</code> C++-method <code>QString text(QString &subtype, QClipboard::Mode) const</code> where subtype is method input as well as possible method output, is represented in Java by <code>public final QClipboard.Text text(String subtype, QClipboard.Mode mode)</code> whereas 
 <code>QClipboard.Text</code> provides <code>text</code> and <code>subtype</code> as public member fields.
 
+=== Array Pointers ===
+
+In some cases, array pointer of primitive type are mapped to Java NIO buffers. For instance, <code>QSharedMemory.data()</code>, <code>QImage.bits()</code> and <code>QUdpSocket.readDatagram(ByteBuffer,HostInfo)</code>. If the native Qt API specifies constant pointers, the given Java buffer is read only.
+
 === Containers ===
 
 Qt provides following container types:
@@ -81,6 +85,14 @@ QtJambi container wrapper classes are fully compatible with Java containers, for
 
 The generic Qt type <code>QVariant</code> is directly mapped to <code>java.lang.Object</code>. However, the Java class <code>QVariant</code> provides
 static conversion methods from <code>Object</code> to primitives and typical Qt value types.
+
+== Operator Overloads ==
+
+Since Java does not allow overloading operators, operator overloads in Qt are made available as methods with corresponding names in Java. For instance:
+
+* <code>QMatrix4x4::operator+=(QMatrix4x4)</code> &rarr; <code>QMatrix4x4.add(QMatrix4x4)</code>
+* <code>QPainterPath::operator&=(QPainterPath)</code> &rarr; <code>QPainterPath.intersect(QPainterPath)</code>
+* <code>QVector4D::operator/=(float)</code> &rarr; <code>QVector4D.divide(float)</code>
 
 == Object Lifecycle ==
 
