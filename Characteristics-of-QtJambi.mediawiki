@@ -370,6 +370,7 @@ For [https://doc.qt.io/qt-5/threads-synchronizing.html thread synchronization], 
 
 However, Qtjambi does not provide the convenience classes <code>QMutexLocker</code>, <code>QReadLocker</code>, <code>QWriteLocker</code> and <code>QSemaphoreReleaser</code>. Use try-finally blocks instead:
 
+
 <source lang="java">
 QReadWriteLock lock = new QReadWriteLock();
 
