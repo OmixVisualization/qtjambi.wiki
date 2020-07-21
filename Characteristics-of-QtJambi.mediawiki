@@ -107,16 +107,25 @@ QObject parenthood avoids the garbage collection to delete the child objects of 
 
 == Intelligent Pointer Types ==
 
-* <code>QPointer</code> is a strong reference to any Qt object being <code>null</code> (<code>QPointer.isNull()</code>) as soon as the referenced object is disposed.
-* <code>QWeakPointer</code> is a weak reference to any Qt object being <code>null</code> (<code>QPointer.isNull()</code>) as soon as the referenced object is disposed.
+* <code>QPointer</code> is a strong reference to any Qt object whereas <code>QPointer.get()</code> returns <code>null</code> as soon as the referenced object is disposed.
+* <code>QWeakPointer</code> is a weak reference to any Qt object whereas <code>QWeakPointer.get()</code> returns <code>null</code> as soon as the referenced object is disposed.
 * <code>QScopedPointer</code> can be used in try-with-resource blocks to dispose an object when leaving the scope:
-: <div>
+
 <source lang="Java">
 try(QScopedPointer<QDialog> dialogPtr = QScopedPointer.disposing(new QDialog())){
 	dialogPtr.get().exec();
 }
 </source>
-<div>
+
+== Signal On Dispose ==
+
+In the very rare case where it is necessary to perform an operation when a Qt object is about to be disposed you can request the on-dispose signal and connect to it:
+
+<source lang="Java">
+QColor color = ...
+QtUtilities.getSignalOnDispose(color).connect( ()->{ System.out.println("Color is disposed."); } );
+</source>
+
 = QObject and QMetaObject =
 
 By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods.
