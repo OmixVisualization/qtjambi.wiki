@@ -645,7 +645,7 @@ In this case, register the package without specifying a version:
 QmlTypes.registerPackage("com.mycompany.messaging");
 </source>
 
-By registering an entire package, all Java classes annotated as QML type are registered. Annotating as QML type works similar to C++ but instead of preorpcessor macros use corresponding annotations:
+By registering an entire package, all Java classes annotated as QML type are registered. Additionally, all *.qml files located in the registered package are registered as QML type. Annotating as QML type works similar to C++ but instead of preorpcessor macros use corresponding annotations:
 
 * [https://doc.qt.io/qt-5/qqmlengine.html#QML_ELEMENT <code>QML_ELEMENT</code>] &rarr; <code>@QmlElement</code>
 * [https://doc.qt.io/qt-5/qqmlengine.html#QML_NAMED_ELEMENT <code>QML_NAMED_ELEMENT</code>] &rarr; <code>@QmlNamedElement(name)</code>
