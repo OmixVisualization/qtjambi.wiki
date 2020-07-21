@@ -1,5 +1,3 @@
-= Characteristics of QtJambi =
-
 = Initializing Qt =
 
 Initializing Qt in C++ is done by creating an instance of <code>QCoreApplication</code> (or <code>QGuiApplication</code>/<code>QApplication</code>):
