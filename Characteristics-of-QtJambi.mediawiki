@@ -358,9 +358,6 @@ Thread qtThreadAsJava = qtThread.javaThread();
 
 === Thread Synchronization ===
 
-QtJambi does not provide the Qt classes for atomic memory access like <code>QAtomicInteger</code> and <code>QAtomicPointer</code>.
-Please, use Java built-in atomic classes. 
-
 For [https://doc.qt.io/qt-5/threads-synchronizing.html thread synchronization], Qt provides a number of classes for different scenarios all avaliable in Java:
 
 * <code>QMutex</code>,
@@ -381,6 +378,10 @@ try{
 }
 </source>
 
+=== Atomic Memory Operations ===
+
+QtJambi does not provide the Qt classes for atomic operations like <code>QAtomicInteger</code> and <code>QAtomicPointer</code>.
+Please, use Java built-in atomic classes. 
 
 === Thread Affinity ===
 
