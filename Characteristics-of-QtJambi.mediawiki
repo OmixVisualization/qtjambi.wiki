@@ -358,15 +358,28 @@ Thread qtThreadAsJava = qtThread.javaThread();
 
 === Thread Synchronization ===
 
-QtJambi does not provide the following Qt classes for thread synchronization and atomic memory access:
-* <code>QAtomicInteger</code>,
-* <code>QAtomicPointer</code>,
+QtJambi does not provide the Qt classes for atomic memory access like <code>QAtomicInteger</code> and <code>QAtomicPointer</code>.
+Please, use Java built-in atomic classes. 
+
+For [https://doc.qt.io/qt-5/threads-synchronizing.html thread synchronization], Qt provides a number of classes for different scenarios all avaliable in Java:
+
 * <code>QMutex</code>,
 * <code>QReadWriteLock</code>,
-* <code>QSemaphore</code>,
+* <code>QSemaphore</code> and
 * <code>QWaitCondition</code>
-* and corresponding locker classes.
-Please, use Java built-in features for thread synchronization and atomic memory access.
+
+However, Qtjambi does not provide the convenience classes <code>QMutexLocker</code>, <code>QReadLocker</code>, <code>QWriteLocker</code> and <code>QSemaphoreReleaser</code>. Use try-finally blocks instead:
+
+<source lang="java">
+QReadWriteLock lock = new QReadWriteLock();
+
+try{
+	lock.lockForRead();
+}finally{
+	lock.unlock();
+}
+</source>
+
 
 === Thread Affinity ===
 
@@ -683,3 +696,4 @@ public class Message extends QObject{
 	// constructor, properties, getters and setters see above
 }
 </source>
+
