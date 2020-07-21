@@ -1,6 +1,6 @@
 = Characteristics of QtJambi =
 
-== Initializing Qt ==
+= Initializing Qt =
 
 Initializing Qt in C++ is done by creating an instance of <code>QCoreApplication</code> (or <code>QGuiApplication</code>/<code>QApplication</code>):
 <source lang="c++">
@@ -41,18 +41,18 @@ public class MyApplication extends QApplication{
 }
 </source>
 
-== Qt Types and Java Types ==
+= Qt Types and Java Types =
 
 Almost all Qt C++ object and value types have counterparts in Java. The Java classes provide all methods of the native Qt classes.
 In these methods, C++ primitive types are mapped to the corresponding Java primitive types. Since Java does not support unsigned integers all unsigned types are used as signed Java types.
 
-=== Strings ===
+== Strings ==
 
 The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
 
 The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
 
-=== Pointers and References ===
+== Pointers and References ==
 
 Java does not support constant types (<code>const</code>), C-pointers (<code>*</code>) or C-references (<code>&</code>). All constant reference types are used as value copies and all pointer types are used as Java reference types: <code>const QSize& size</code> is <code>QSize size</code> and <code>QGraphicsItem* item</code> as well as <code>const QGraphicsItem* item</code> is <code>QGraphicsItem item</code> in Java.
 
@@ -61,11 +61,11 @@ All occurences of call-by-reference or call-by-value-pointer in Qt are represent
 For example, the <code>QClipboard</code> C++-method <code>QString text(QString &subtype, QClipboard::Mode) const</code> where subtype is method input as well as possible method output, is represented in Java by <code>public final QClipboard.Text text(String subtype, QClipboard.Mode mode)</code> whereas 
 <code>QClipboard.Text</code> provides <code>text</code> and <code>subtype</code> as public member fields.
 
-=== Array Pointers ===
+== Array Pointers ==
 
 In some cases, array pointer of primitive type are mapped to Java NIO buffers. For instance, <code>QSharedMemory.data()</code>, <code>QImage.bits()</code> and <code>QUdpSocket.readDatagram(ByteBuffer,HostInfo)</code>. If the native Qt API specifies constant pointers, the given Java buffer is read only.
 
-=== Containers ===
+== Containers ==
 
 Qt provides following container types:
 * <code>QList</code>
@@ -81,12 +81,12 @@ QtJambi provides wrappers to all of these types, however, these wrappers are onl
 
 QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> inherits <code>java.util.List</code> and <code>QMap</code> inherits <code>java.util.Map</code>.
 
-=== QVariant ===
+== QVariant ==
 
 The generic Qt type <code>QVariant</code> is directly mapped to <code>java.lang.Object</code>. However, the Java class <code>QVariant</code> provides
 static conversion methods from <code>Object</code> to primitives and typical Qt value types.
 
-== Operator Overloads ==
+= Operator Overloads =
 
 Since Java does not allow overloading operators, operator overloads in Qt are made available as methods with corresponding names in Java. For instance:
 
@@ -94,7 +94,7 @@ Since Java does not allow overloading operators, operator overloads in Qt are ma
 * <code>QPainterPath::operator&=(QPainterPath)</code> &rarr; <code>QPainterPath.intersect(QPainterPath)</code>
 * <code>QVector4D::operator/=(float)</code> &rarr; <code>QVector4D.divide(float)</code>
 
-== Object Lifecycle ==
+= Object Lifecycle =
 
 A Java object of any Qt type is actually a wrapper for an underlying C++ object.
 The native C++ object is created immediately when the Java object is created. The C++ object exists as long as the Java object exists or it is deleted by Qt internal mechanisms. 
@@ -105,11 +105,11 @@ You can actively delete the native C++ object by calling <code>dispose()</code>.
 
 QObject parenthood avoids the garbage collection to delete the child objects of a parent even if no more references to a child exist in Java. 
 
-== QObject and QMetaObject ==
+= QObject and QMetaObject =
 
 By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods.
 
-=== Methods ===
+== Methods ==
 
 Basically, all non-static methods in the new class are considered to be invokable by Qt. You can avoid this by annotating the method with <code>@QtUninvokable</code>. On the other hand, static methods and constructors can be made invokable with annotation <code>@QtInvokable</code>.
 
@@ -119,11 +119,11 @@ private void analyze() {
 }
 </source>
 
-=== Signals ===
+== Signals ==
 
 The signal-slot mechanism in Java has a different appearance as in C++ as faced below:
 
-==== Declaring ====
+=== Declaring ===
 
 Signals in C++ are methods prefixed by the key word <code>signals</code>.
 
@@ -158,7 +158,7 @@ void onTextChanged(String text){}
 void onLengthChanged(int length){}
 </source>
 
-==== Connecting ====
+=== Connecting ===
 
 Creating signal-slot connections in C++ is done with <code>QObject::connect(...)</code>:
 
@@ -207,7 +207,7 @@ this.lengthChanged.connect(this::onLengthChanged);
 
 Disconnecting signals and slots works analogous with <code>disconnect()</code>.
 
-==== Emmitting ====
+=== Emmitting ===
 
 Emitting a signal in Java is done by the signal's <code>emit()</code> method. Private methods can only be emitted within their declaring classes:
 
@@ -217,7 +217,7 @@ this.textChanged.emit("new text");
 this.emit(this.sizeChanged, new QSize(3,5));
 </source>
 
-=== Overloaded Signals ===
+== Overloaded Signals ==
 
 There are a couple of Qt classes providing overloaded signals, for instance, <code>QSpinBox</code> provides two "valueChanged" signals: 
 
@@ -233,7 +233,7 @@ QSpinBox spinBox = new QSpinBox();
 spinBox.valueChanged.overload(int.class).connect(this::onValueChanged);
 </source>
 
-=== Signals in other Contexts ===
+== Signals in other Contexts ==
 
 In contrast to native Qt, QtJambi allows to use the signal-slot mechanism also in any other class not being subclass of QObject. 
 Therefore, the custom class needs to implement the interfaces <code>QtSignalEmitterInterface</code> and <code>QInstanceMemberSignals</code>:
@@ -275,7 +275,7 @@ public void signalInsideMethod(){
 
 Non-QObject member signals as well as static and local signals do not use the underlying meta-object system but are bsed on a lightweight Java implementation.
 
-=== Properties ===
+== Properties ==
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
 
@@ -305,7 +305,7 @@ Further annotations reflect the corresponding features of Qt properties:
 * <code>@QtPropertyConstant</code>
 * <code>@QtPropertyDesignable</code>
 
-=== Dynamic Member Access ===
+== Dynamic Member Access ==
 
 The classes defined in Java are fully compatible with Qt's [https://doc.qt.io/qt-5/metaobjects.html meta-object system].
 All Java defined subclasses of <code>QObject</code> provide corresponding <code>QMetaObject</code>s giving access to signals, invokable methods and properties. <code>QMetaObject.forType(type)</code> provides meta-objects for any Java class even for non-<code>QObject</code> types.
@@ -332,7 +332,7 @@ if(internalObject.inherits(QPaintDevice.class)){
 }
 </source>
 
-== Threads ==
+= Threads =
 
 Like Java, [https://doc.qt.io/qt-5/threads.html Qt provides extensive thread support]. In QtJambi, both perspectives on threads run in parallel. While originally in Java, every thread is represented by an instance of <code>java.lang.Thread</code>. You can start a new thread by creating a new <code>Thread</code> instance and call <code>start()</code>. Qt provides the <code>QThread</code> class for thread management, thus, by using Qtjambi you have basically the choice:
 
@@ -356,7 +356,7 @@ Thread qtThreadAsJava = qtThread.javaThread();
 : * The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
 : * The Java thread features ''uncaught exception handler'', ''context class loader'', ''thread group'' and thread name are made available in <code>QThread</code>. 
 
-=== Thread Synchronization ===
+== Thread Synchronization ==
 
 For [https://doc.qt.io/qt-5/threads-synchronizing.html thread synchronization], Qt provides a number of classes for different scenarios all avaliable in Java:
 
@@ -378,12 +378,12 @@ try{
 }
 </source>
 
-=== Atomic Memory Operations ===
+== Atomic Memory Operations ==
 
 QtJambi does not provide the Qt classes for atomic operations like <code>QAtomicInteger</code> and <code>QAtomicPointer</code>.
 Please, use Java built-in atomic classes. 
 
-=== Thread Affinity ===
+== Thread Affinity ==
 
 [https://doc.qt.io/qt-5/threads-qobject.html QObjects are thread-affine], i.e every <code>QObject</code> is associated to the <code>QThread</code> it was created in (or moved to) and signals and events of such an object can only run by the associated thread. Thus, using a <code>QObject</code> from outside its own thread may cause a <code>QThreadAffinityException</code> to be thrown.
 
@@ -394,7 +394,7 @@ QComboBox comboBox = ...
 QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
 </source>
 
-== Interfaces ==
+= Interfaces =
 
 The Qt type system provides many interfaces, i.e. C++ classes with pure virtual functions that are intended to be implemented in a multi-inheritance context. For instance, the type <code>QPaintDevice</code> is implemented by the <code>QObject</code> subclass <code>QWidget</code> as well as by 
 the value type <code>QPixmap</code>. QtJambi provides these Qt interface classes as Java interfaces. You can use these interfaces in the same degree of freedom as any other Java interface:
@@ -436,7 +436,7 @@ public:
 };
 </source>
 
-=== Interface Constructor Call ===
+== Interface Constructor Call ==
 
 Some Qt interfaces provide non-trivial constructors. Since Java interfaces cannot provide constructors, there is a workaround for constructing these interface instances:
 
@@ -468,7 +468,7 @@ public class MyLayoutItemObject extends QObject implements QLayoutItem {
 }
 </source>
 
-=== Protected Interface Methods ===
+== Protected Interface Methods ==
 
 In contrast to Qt, Java interfaces do not support protected methods in interfaces.
 There are some Qt interfaces providing protected methods to be used within subtypes. To make these protected functions visible
@@ -502,17 +502,17 @@ class MyGraphicsLayoutItem implements QGraphicsLayoutItem{
 
 In case, a protected interface method is pure virtual in C++, <code>QMissingVirtualOverridingException</code> is thrown at runtime when the method is missing in the custom implementation.
 
-=== Non-Virtual Interface Methods ===
+== Non-Virtual Interface Methods ==
 
 In contrast to Qt, methods in Java interfaces are never final and, thus, can always be implemented by subclasses.
 Some Qt interfaces provide non-virtual functions that are represented in the corresponding Java interface by non-final default methods.
 If a custom implementation of the interface implements such a non-virtual functions, <code>QNonVirtualOverridingException</code> is thrown at runtime.
 
-=== Internal-Only Interfaces ===
+== Internal-Only Interfaces ==
 
 Some interfaces are not intended to be subclassed in Java, e.g. the interface <code>QSurface</code>. If you implement such an interface, <code>QInterfaceCannotBeSubclassedException</code> is thrown at runtime.
 
-=== Pre-Implementations ===
+== Pre-Implementations ==
 
 All interface types provide a nested class called <code>Impl</code>. You can use the nested implementation class instead:
 
@@ -525,7 +525,7 @@ class MyRunnable extends QRunnable.Impl{
 QRunnable runnable = new MyRunnable();
 </source>
 
-== Resource System ==
+= Resource System =
 
 Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
 You can use this mechanism also in Java, however, using resources in compiled-in manner is not possible. You should deliver your rcc resource files along with your Java program or pack it into your jar files.
@@ -538,7 +538,7 @@ QFile cpResourceFile = new QFile("classpath:com/myapplication/icons/data.dat");
 QUrl url = QUrl.fromClassPath("com/myapplication/icons/data.dat");
 </source>
 
-== Internationalization ==
+= Internationalization =
 
 [https://doc.qt.io/qt-5/internationalization.html Qt's internationalization] mechanism is completely supported by QtJambi. Simply embed all UI texts by <code>tr(...)</code> as introduced [https://doc.qt.io/qt-5/i18n-source-translation.html here]. 
 
@@ -574,11 +574,11 @@ translator.load("classpath:com/myapplication/translations/app_de.qm");
 QCoreApplication.installTranslator(translator);
 </source>
 
-== QML and Java ==
+= QML and Java =
 
 QtJambi makes Java and [https://doc.qt.io/qt-5/qtqml-index.html QML] fully interoperable, you can use Java-defined classes in QML and vice verca.
 
-=== Initialization ===
+== Initialization ==
 
 If your Java program uses QML for creating extended UI objects, it is recommended to first initialize all Qt modules you intend to use in Qt, e.g.:
 
@@ -605,7 +605,7 @@ view.setSource(QUrl.fromClassPath("com/myapplication/qml/Main.qml"));
 view.show();
 </source>
 
-=== Integrating QML and Java ===
+== Integrating QML and Java ==
 
 [https://doc.qt.io/qt-5/qtqml-cppintegration-topic.html In analogy to C++] you can make Java classes available to QML.
 Therefore, register the Java class as QML type:
