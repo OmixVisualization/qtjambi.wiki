@@ -599,4 +599,15 @@ public class MyCustomObject extends QObject{
 	}
 }
 </source>
+The <code>QDeclarativeConstructor</code> parameter is an internal constructor marker and needs to be passed through to the super constructor.
+It is not allowed to call the declarative constructor of any <code>QObject</code> class from inside Java.
 </div>
+
+The <code>QtQml</code> class also provides methods for registering singleton types or instances, uncreatable types, interface types, extended types, attached properties and so on.
+Refer to [https://doc.qt.io/qt-5/qtqml-cppintegration-definetypes.html QML C++ integration] to read more about how to use custom types in QML.
+Since Java does not support preprocessor macros, following calls have to be made instead:
+* <code>QML_ELEMENT</code>/<code>QML_NAMED_ELEMENT</code> &rarr; <code>QtQml.qmlRegisterType(...)</code>
+* <code>QML_ANONYMOUS</code> &rarr; <code>QtQml.qmlRegisterAnonymousType(...)</code>
+* <code>QML_INTERFACE</code> &rarr; <code>QtQml.qmlRegisterInterface(...)</code>
+* <code>QML_UNCREATABLE</code> &rarr; <code>QtQml.qmlRegisterUncreatableType(...)</code>
+* <code>QML_SINGLETON</code> &rarr; <code>QtQml.qmlRegisterSingletonType(...)</code>
