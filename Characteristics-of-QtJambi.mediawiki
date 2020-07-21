@@ -88,8 +88,10 @@ static conversion methods from <code>Object</code> to primitives and typical Qt 
 
 Since Java does not allow overloading operators, operator overloads in Qt are made available as methods with corresponding names in Java. For instance:
 
-* <code>QMatrix4x4::operator+=(QMatrix4x4)</code> &rarr; <code>QMatrix4x4.add(QMatrix4x4)</code>
-* <code>QPainterPath::operator&=(QPainterPath)</code> &rarr; <code>QPainterPath.intersect(QPainterPath)</code>
+* <code>QMatrix4x4::operator+=(const QMatrix4x4&)</code> &rarr; <code>QMatrix4x4.add(QMatrix4x4)</code>
+* <code>QPainterPath::operator&=(const QPainterPath&)</code> &rarr; <code>QPainterPath.intersect(QPainterPath)</code>
+* <code>QPolygon::operator=(const QPolygon&)</code> &rarr; <code>QPolygon.set(QPolygon)</code>
+* <code>QBitArray::operator~()</code> &rarr; <code>QBitArray.inverted()</code>
 * <code>QVector4D::operator/=(float)</code> &rarr; <code>QVector4D.divide(float)</code>
 
 = Object Lifecycle =
@@ -103,6 +105,18 @@ You can actively delete the native C++ object by calling <code>dispose()</code>.
 
 QObject parenthood avoids the garbage collection to delete the child objects of a parent even if no more references to a child exist in Java. 
 
+== Intelligent Pointer Types ==
+
+* <code>QPointer</code> is a strong reference to any Qt object being <code>null</code> (<code>QPointer.isNull()</code>) as soon as the referenced object is disposed.
+* <code>QWeakPointer</code> is a weak reference to any Qt object being <code>null</code> (<code>QPointer.isNull()</code>) as soon as the referenced object is disposed.
+* <code>QScopedPointer</code> can be used in try-with-resource blocks to dispose an object when leaving the scope:
+: <div>
+<source lang="Java">
+try(QScopedPointer<QDialog> dialogPtr = QScopedPointer.disposing(new QDialog())){
+	dialogPtr.get().exec();
+}
+</source>
+<div>
 = QObject and QMetaObject =
 
 By subclassing a QObject type QtJambi automatically creates the corresponding QMetaObject describing the object's properties, signals, slots and invokable methods.
