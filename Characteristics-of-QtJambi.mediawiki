@@ -596,7 +596,6 @@ public class Message extends QObject{
 	private final String author;
 	private final QDateTime creationDate;
 
-	@NativeAccess
 	private Message(QDeclarativeConstructor dc) throws IllegalAccessException {
 		super(dc);
 	}
