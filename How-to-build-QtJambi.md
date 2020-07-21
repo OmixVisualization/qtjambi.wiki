@@ -1,15 +1,14 @@
-# How to build QtJambi
-## Requirements
+# Requirements
 * [Apache Ant](https://ant.apache.org/) (min. 1.10.x)
 * Java Development Kit (e.g. [OpenJDK](https://adoptopenjdk.net/), tested with Java 1.8 and 14)
 * Qt 5.15 (using the Qt Online Installer)
 * C++ compiler (XCode, Clang, MinGW, MSVC2019)
 * chrpath (Linux only)
 
-## Building QtJambi
+# Building QtJambi
 Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modules you don't need to generate.
 
-### Windows
+## Windows
 * Open the Visual Studio command prompt for x64 architecture.
 > to be found in: --> Start Menu --> Programs --> Visual Studio 2019 --> Visual Studio Tools --> VC
 
@@ -25,7 +24,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 `> set QTDIR=C:\Qt\5.15.0\msvc2019_64`
 
-### Linux and macOS
+## Linux and macOS
 
 * Open a shell and change to directory of your QtJambi clone
 
@@ -35,7 +34,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 `> export QTDIR=/opt/Qt/5.15.0/gcc_64`
 
-### All platforms
+## All platforms
 
 * build QtJambi:
 
@@ -51,11 +50,11 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Finally, find all Java libraries in directory `jars` and all native libraries in `platform-output`.
 
-## QtJambi Modules
+# QtJambi Modules
 
 Following Qt modules are available in QtJambi:
 
-### Qt Essentials
+## Qt Essentials
 
 * [QtCore](https://doc.qt.io/qt-5/qtcore-index.html), [QtGui](https://doc.qt.io/qt-5/qtgui-index.html), [QtWidgets](https://doc.qt.io/qt-5/qtwidgets-index.html) and [Platform Headers](https://doc.qt.io/qt-5/qtplatformheaders-index.html) in **qtjambi-5.15.jar**
 * [QtMultimedia](https://doc.qt.io/qt-5/qtmultimedia-index.html) and [QtMultimediaWidgets](https://doc.qt.io/qt-5/qtmultimediawidgets-index.html) in **qtjambi-multimedia-5.15.jar**
@@ -66,7 +65,7 @@ Following Qt modules are available in QtJambi:
 * [QtSql](https://doc.qt.io/qt-5/qtsql-index.html) in **qtjambi-sql-5.15.jar**
 * [QtTest](https://doc.qt.io/qt-5/qttest-index.html) in **qtjambi-test-5.15.jar**
 
-### Qt Add-Ons
+## Qt Add-Ons
 
 * [QtBluetooth](https://doc.qt.io/qt-5/qtbluetooth-index.html) in **qtjambi-bluetooth-5.15.jar**
 * [QtConcurrent](https://doc.qt.io/qt-5/qtconcurrent-index.html) in **qtjambi-concurrent-5.15.jar**
@@ -96,13 +95,13 @@ Following Qt modules are available in QtJambi:
 * [QtXml](https://doc.qt.io/qt-5/qtxml-index.html) in **qtjambi-xml-5.15.jar**
 * [QtXmlPatterns](https://doc.qt.io/qt-5/qtxmlpatterns-index.html) in **qtjambi-xmlpatterns-5.15.jar**
 
-### Platform Dependent Features
+## Platform Dependent Features
 
 * [QtMacExtras](https://doc.qt.io/qt-5/qtmacextras-index.html) in **qtjambi-macextras-5.15.jar**
 * [QtWinExtras](https://doc.qt.io/qt-5/qtwinextras-index.html) in **qtjambi-winextras-5.15.jar**
 * [QtX11Extras](https://doc.qt.io/qt-5/qtx11extras-index.html) in **qtjambi-x11extras-5.15.jar**
 
-### Qt3D
+## Qt3D
 
 * [Qt3DCore](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dcore-5.15.jar**
 * [Qt3DRender](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3drender-5.15.jar**
