@@ -412,7 +412,8 @@ If you need to use a method of a <code>QObject</code> from another thread, use t
 
 <source lang="java">
 QComboBox comboBox = ...
-QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
+if(comboBox.thread() != QThread.currentThread())
+	QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
 </source>
 
 = Interfaces =
