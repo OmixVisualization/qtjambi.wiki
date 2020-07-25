@@ -63,6 +63,8 @@ For example, the <code>QClipboard</code> C++-method <code>QString text(QString &
 
 In some cases, array pointer of primitive type are mapped to Java NIO buffers. For instance, <code>QSharedMemory.data()</code>, <code>QImage.bits()</code> and <code>QUdpSocket.readDatagram(ByteBuffer,HostInfo)</code>. If the native Qt API specifies constant pointers, the given Java buffer is read only.
 
+== Function Pointers ==
+
 == Containers ==
 
 Qt provides following container types:
