@@ -33,3 +33,5 @@ java -cp QtJambi\jars\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\build\platf
 </source>
 
 In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
+
+See [https://www.omix-visualization.com/qtjambidocs/ QtJambi API Reference Documentation]
