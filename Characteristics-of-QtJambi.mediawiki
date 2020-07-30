@@ -67,6 +67,8 @@ In some cases, array pointer of primitive type are mapped to Java NIO buffers. F
 
 == Function Pointers ==
 
+Function pointers are made available as functional interfaces and can be used with lambda expressions.
+
 == Containers ==
 
 Qt provides following container types:
