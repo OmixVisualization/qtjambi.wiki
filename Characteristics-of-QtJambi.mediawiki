@@ -69,6 +69,13 @@ In some cases, array pointer of primitive type are mapped to Java NIO buffers. F
 
 Function pointers are made available as functional interfaces and can be used with lambda expressions.
 
+Examples:
+
+<source lang="java">
+QEasingCurve ec = new QEasingCurve();
+ec.setCustomType(value -> value < 0.5 ? 0.2 : 0.8);
+</source>
+
 == Containers ==
 
 Qt provides following container types:
