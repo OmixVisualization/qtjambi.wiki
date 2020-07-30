@@ -734,3 +734,32 @@ public class Message extends QObject{
 }
 </source>
 
+== Java QML Modules ==
+
+Finally, you can bundle your custom Java QML classes into a JAR file and provide it as QML module.
+Therfore, QtJambi provides the '''jarimport''' plugin to be found in <code>build/platform-output/qml/QtJambi</code>. 
+
+Create a jar file containing the Java package to be provided for QML import, e.g. <code>com.mycompany.messaging</code>.
+Then, create a directory path in the qml import location that matches your package subdirectories, e.g. <code>$QTDIR/qml/com/mycompany/messaging</code>
+and place the jar file in it. Additionally, copy the '''jarimport''' plugin library to the package directory.
+
+Now, create a file called <code>qmldir</code> with following content:
+
+<source lang="text">
+module com.mycompany.messaging
+plugin jarimport
+</source>
+
+The directory substructure should look like this:
+
+<source lang="text">
+qml
+ |  com
+     |  mycompany
+         |  messaging
+             |  com-mycompany-messaging.jar
+             |  jarimport.dll
+             |  qtdir
+</source>
+
+
