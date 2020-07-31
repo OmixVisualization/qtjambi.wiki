@@ -53,8 +53,20 @@ The class <code>io.qt.core.QString</code> provides static methods corresponding 
 == Enums and Flags ==
 
 Enums declared by Qt are also available as Java enum. Java enums cannot convert from or to integer values. Instead, all Qt enum Java classes provide a <code>value()</code> 
-providing the enum value and a <code>resolve(int)</code> method for converting an <code>int</code> to the corrensponding enum entry. In case of 64 Bit enums, the corresponding methods point to <code>long</code>.
-There are enums in Qt used as flags. This is also availale in Java by providing a <code>QFlags</code> type for the enum. 
+providing the enum value and a <code>resolve(int)</code> method for converting an <code>int</code> to the corrensponding enum entry. 
+In case of 64 Bit enums, the corresponding methods point to <code>long</code>.
+
+=== Extensible Enums ===
+
+Certain enum types in Qt are expected to be extensible, i.e. the predefined set of enum entries can be extended by custom entries. This is also supported by QtJambi.
+The <code>resolve(int value)</code> method of an extensible enum provides a new enum entry if the requested value is not yet available. Alternatively, you can specify
+<code>resolve(int value, String name)</code> to request a new entry with a specific enum name. If you want to develop custom extensible enums use the annotation
+<code>@QtExtensibleEnum</code>.
+
+=== Flags ===
+
+There are enums in Qt used as flags. 
+This is also availale in Java by providing a <code>QFlags</code> type for the enum. 
 For instance, the class <code>Qt.Edges</code> is available as flags type for enum <code>Qt.Edge</code>.
 
 In C++ you combine different enum entries to a flag value by inclusive or operator (<code>Qt::TopEdge | Qt::RightEdge</code>). 
@@ -845,3 +857,5 @@ QSqlQuery query = new QSqlQuery(db);
 query.prepare("SELECT * FROM qtjambi");
 query.exec();
 </source>
+
+
