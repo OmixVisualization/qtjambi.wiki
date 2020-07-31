@@ -630,6 +630,16 @@ translator.load("classpath:com/myapplication/translations/app_de.qm");
 QCoreApplication.installTranslator(translator);
 </source>
 
+= Platform Specific API =
+
+Qt provides a number of classes and functions only available on specific platforms and/or for specific configurations.
+QtJambi provides these specific API components on all platforms and for all configurations. Thus, QtJambi is source and binary compatible for all cases.
+
+For instance, QtJambi provides the class <code>QSslConfiguration</code> and the function <code>QNetworkAccessManager.connectToHostEncrypted(...)</code> 
+wether ssl is available at compile time or not. However, if ssl is not available at runtime, 
+<code>QNetworkAccessManager.connectToHostEncrypted(...)</code> and likwise <code>new QSslConfiguration(...)</code> throw 
+a <code>QNoImplementationException</code>.
+
 = Java and QML =
 
 QtJambi makes Java and [https://doc.qt.io/qt-5/qtqml-index.html QML] fully interoperable, you can use Java-defined classes in QML and vice verca.
@@ -835,4 +845,3 @@ QSqlQuery query = new QSqlQuery(db);
 query.prepare("SELECT * FROM qtjambi");
 query.exec();
 </source>
-
