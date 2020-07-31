@@ -63,7 +63,7 @@ In Java, there are multiple ways available to create flags:
 <source lang="Java">
 // three equivalent ways to create a flag
 Qt.Edges flags1 = Qt.Edge.TopEdge.combined(Qt.Edge.RightEdge);
-Qt.Edges flags2 = Qt.Edge.TopEdge.flags(Qt.Edge.TopEdge, Qt.Edge.RightEdge);
+Qt.Edges flags2 = Qt.Edge.flags(Qt.Edge.TopEdge, Qt.Edge.RightEdge);
 Qt.Edges flags3 = new Qt.Edges(Qt.Edge.TopEdge, Qt.Edge.RightEdge);
 </source>
 
