@@ -784,3 +784,57 @@ qml
              |  jarimport.dll
              |  qtdir
 </source>
+
+= Qt Plugins =
+
+You can implement custom Qt plugins in Java. These plugins can be either realized as application internal implementations or as jar library to be loaded automatically on demand.
+
+== Registering Custom Plugins ==
+
+Use the method <code>QPluginLoader.registerStaticPluginFunction(...)</code> to register a plugin class or instance. The class inherits <code>QObject</code> and needs to implement 
+an interface (or class) known as Qt plugin, for instance:
+
+<source lang="java">
+public class CustomImageIOPlugin extends QImageIOPlugin {
+    @io.qt.QtUninvokable
+    public QImageIOHandler create(QIODevice device, QByteArray format){
+        return new CustomImageIOHandler(device, format);
+    }
+}
+</source>
+
+Finally, register the plugin implementation anywhere in your application:
+
+<source lang="java">
+QPluginLoader.registerStaticPluginFunction(CustomImageIOPlugin.class, Map.of("Keys", List.of("custom")));
+</source>
+
+== Custom Plugin Libraries ==
+
+If you want to provide a custom plugin as jar library the jar file needs a plugin description as top level file called '''qtjambiplugin.json'''.
+The json file contains the class name, the plugin IID and meta data.
+
+<source lang="json">
+{
+    "Class":    "com.mycompany.CustomImageIOPlugin",
+    "IID":      "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
+    "MetaData": { "Keys" : [ "custom" ] }
+}
+</source>
+
+Place the plugin jar in the directory <code><QTPREFIX>/plugins/qtjambi</code>.
+
+Plugins provided as jar library don't have to be registered manually. It is also not required to include the plugin jar file into the applications classpath.
+
+== JDBC Plugin ==
+
+QtJambi provides a JDBC plugin for using Java SQL capabilities in Qt.
+
+<source lang="java">
+QSqlDatabase db = QSqlDatabase.addDatabase("QJDBC");
+db.setDatabaseName("jdbc:sqltech:192.168.178.155:4444");
+QSqlQuery query = new QSqlQuery(db);
+query.prepare("SELECT * FROM qtjambi");
+query.exec();
+</source>
+
