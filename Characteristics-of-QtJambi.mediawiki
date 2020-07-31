@@ -46,6 +46,12 @@ public class MyApplication extends QApplication{
 Almost all Qt C++ object and value types have counterparts in Java. The Java classes provide all methods of the native Qt classes.
 In these methods, C++ primitive types are mapped to the corresponding Java primitive types. Since Java does not support unsigned integers all unsigned types are used as signed Java types.
 
+== Strings ==
+
+The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
+
+The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+
 == Enums and Flags ==
 
 Enums declared by Qt are also available as Java enum. Java enums cannot convert from or to integer values. Instead, all Qt enum Java classes provide a <code>value()</code> 
@@ -64,14 +70,10 @@ Qt.Edges flags3 = new Qt.Edges(Qt.Edge.TopEdge, Qt.Edge.RightEdge);
 </source>
 
 In most cases where methods take flags as argument, an overloaded method is provided taking the corresponding enum type as variadic argument, for instance:
+
 <code>QWindow.startSystemResize(io.qt.core.Qt.Edge ... edges)</code> for
-<code>QWindow.startSystemResize(io.qt.core.Qt.Edges edges)</code>.
 
-== Strings ==
-
-The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
-
-The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+<code>QWindow.startSystemResize(io.qt.core.Qt.Edges edges)</code>
 
 == Pointers and References ==
 
@@ -761,7 +763,7 @@ Finally, you can bundle your custom Java QML classes into a JAR file and provide
 Therfore, QtJambi provides the '''jarimport''' plugin to be found in <code>build/platform-output/qml/QtJambi</code>. 
 
 Create a jar file containing the Java package to be provided for QML import, e.g. <code>com.mycompany.messaging</code>.
-Then, create a directory path in the qml import location that matches your package subdirectories, e.g. <code>&lt;QTPREFIX&gt;/qml/com/mycompany/messaging</code>
+Then, create a directory path in the qml import location that matches your package subdirectories, e.g. <code><QTPREFIX>/qml/com/mycompany/messaging</code>
 and place the jar file in it. Additionally, copy the '''jarimport''' plugin library to the package directory.
 
 Now, create a file called <code>qmldir</code> with following content:
