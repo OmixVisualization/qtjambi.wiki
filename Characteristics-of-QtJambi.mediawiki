@@ -835,7 +835,8 @@ If you want to provide a custom plugin as jar library you need to provide a plat
 Therefore, use the <i>QtJambi plugin deployer tool</i> to prepare the loader library.
 
 <source lang="shell">
-java -cp deployment\tools\qtjambi-plugindeployer-5.15.jar;deployment\qtjambi-5.15.jar io.qt.qtjambi.plugindeployer.Main
+java -cp deployment\tools\qtjambi-plugindeployer-5.15.jar;deployment\qtjambi-5.15.jar 
+        io.qt.qtjambi.plugindeployer.Main
         --class-name=my.company.CustomImageIOPlugin
         --class-path=my-company-library.jar
         --dir=output directory
