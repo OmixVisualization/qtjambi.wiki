@@ -17,19 +17,19 @@ public class Test {
 Compile the file:
 
 <source lang="powershell">
-javac -cp QtJambi\jars\qtjambi-5.15.jar Test.java
+javac -cp QtJambi\deployment\qtjambi-5.15.jar Test.java
 </source>
 
 Execute the example program:
 
 <source lang="powershell">
-java -cp QtJambi\jars\qtjambi-5.15.jar;QtJambi\jars\qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
+java -cp QtJambi\deployment\qtjambi-5.15.jar;QtJambi\deployment\qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
 </source>
 
 Alternatively, specify the location of Qt and QtJambi libraries as java library path:
 
 <source lang="powershell">
-java -cp QtJambi\jars\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\build\platform-output\lib Test
+java -cp QtJambi\deployment\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\deployment\win64\msvc2019x64\release\bin Test
 </source>
 
 In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
