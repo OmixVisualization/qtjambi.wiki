@@ -18,7 +18,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Set paths:
 
-`> set JAVA_HOME=_path to your java jdk_`
+`> set JAVA_HOME=path to your java jdk`
 
 `> set PATH=...\apache-ant-1.10.3\bin;%PATH%`
 
@@ -30,7 +30,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Set paths:
 
-`> export JAVA_HOME=_path to your java jdk_`
+`> export JAVA_HOME=path to your java jdk`
 
 `> export QTDIR=/opt/Qt/5.15.0/gcc_64`
 
@@ -44,7 +44,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * optionally, create and run unit tests:
 
-`> ant tests.compile tests.run`
+`> ant tests.generate tests.run`
 
 * Find unit test results here: `build/tests/TestResults-release`
 
