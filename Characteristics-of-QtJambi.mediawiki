@@ -831,20 +831,19 @@ QPluginLoader.registerStaticPluginFunction(CustomImageIOPlugin.class, Map.of("Ke
 
 == Custom Plugin Libraries ==
 
-If you want to provide a custom plugin as jar library the jar file needs a plugin description as top level file called '''qtjambiplugin.json'''.
-The json file contains the class name, the plugin IID and meta data.
+If you want to provide a custom plugin as jar library you need to provide a platform dependent loader library along with the jar file.
+Therefore, use the <i>QtJambi plugin deployer tool</i> to prepare the loader library.
 
-<source lang="json">
-{
-    "Class":    "com.mycompany.CustomImageIOPlugin",
-    "IID":      "org.qt-project.Qt.QImageIOHandlerFactoryInterface",
-    "MetaData": { "Keys" : [ "custom" ] }
-}
+<source lang="shell">
+java -cp deployment\tools\qtjambi-plugindeployer-5.15.jar;deployment\qtjambi-5.15.jar io.qt.qtjambi.plugindeployer.Main
+        --class-name=my.company.CustomImageIOPlugin
+        --class-path=my-company-library.jar
+        --dir=output directory
+        --meta-data=metadata.json
+        --plugin-library-location=deployment\win64\msvc2019-x64\release\utilities
 </source>
 
-Place the plugin jar in the directory <code><QTPREFIX>/plugins/qtjambi</code>.
-
-Plugins provided as jar library don't have to be registered manually. It is also not required to include the plugin jar file into the applications classpath.
+The <b>metadata.json</b> file contains the keys of the plugin and additional meta data. QtJambi plugin deployer tool saves the prepared library and the jar file in the speciied output directory.
 
 == JDBC Plugin ==
 
