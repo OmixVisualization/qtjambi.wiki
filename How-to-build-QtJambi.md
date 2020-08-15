@@ -48,7 +48,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Find unit test results here: `build/tests/TestResults-release` and `build/tests/TestResults-debug`.
 
-* Finally, find all Java libraries in directory `deployment` and all native libraries in the platform and compiler specific subdirectory, e.g. `win64/msvc2019x64`.
+* Finally, find all Java libraries in directory `deployment` and all native libraries in the platform, compiler and configuration specific subdirectory, e.g. `win64/msvc2019x64/release`.
 
 # QtJambi Modules
 
