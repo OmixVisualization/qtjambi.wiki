@@ -61,7 +61,7 @@ Following Qt modules are available in QtJambi:
 * [QtNetwork](https://doc.qt.io/qt-5/qtnetwork-index.html) in **qtjambi-network-5.15.jar**
 * [QtQml](https://doc.qt.io/qt-5/qtqml-index.html) in **qtjambi-qml-5.15.jar**
 * [QtQuick](https://doc.qt.io/qt-5/qtquick-index.html) in **qtjambi-quick-5.15.jar**
-* [QtQuickControls2](https://doc.qt.io/qt-5/qtquickcontrols-index.html) in **qtjambi-quickcontrols2-5.15.jar**
+* [QtQuickControls2](https://doc.qt.io/qt-5/qtquickcontrols-index.html) in **qtjambi-quickcontrols-5.15.jar**
 * [QtSql](https://doc.qt.io/qt-5/qtsql-index.html) in **qtjambi-sql-5.15.jar**
 * [QtTest](https://doc.qt.io/qt-5/qttest-index.html) in **qtjambi-test-5.15.jar**
 
