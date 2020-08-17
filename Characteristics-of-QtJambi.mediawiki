@@ -539,8 +539,8 @@ public class MyLayoutItemObject extends QObject implements QLayoutItem {
 == Protected Interface Methods ==
 
 In contrast to Qt, Java interfaces do not support protected methods in interfaces.
-There are some Qt interfaces providing protected methods to be used within subtypes. To make these protected functions visible
-the generated Qtjambi source code of the interface provides suitable code snippets to access these protected members.
+There are some Qt interfaces providing protected methods to be used within subtypes. 
+The Javadoc pages of these interfaces provide suitable code snippets to access the missing protected members.
 
 <source lang="java">
 class MyGraphicsLayoutItem implements QGraphicsLayoutItem{
@@ -574,15 +574,17 @@ In case, a protected interface method is pure virtual in C++, <code>QMissingVirt
 
 In contrast to Qt, methods in Java interfaces are never final and, thus, can always be implemented by subclasses.
 Some Qt interfaces provide non-virtual functions that are represented in the corresponding Java interface by non-final default methods.
-If a custom implementation of the interface implements such a non-virtual functions, <code>QNonVirtualOverridingException</code> is thrown at runtime.
+If a custom implementation of the interface overrides such a non-virtual functions, <code>QNonVirtualOverridingException</code> is thrown at runtime.
 
 == Internal-Only Interfaces ==
 
-Some interfaces are not intended to be subclassed in Java, e.g. the interface <code>QSurface</code>. If you implement such an interface, <code>QInterfaceCannotBeSubclassedException</code> is thrown at runtime.
+Some interfaces are not intended to be subclassed in Java at all, e.g. the interface <code>QSurface</code>.
+If you implement such an interface, <code>QInterfaceCannotBeSubclassedException</code> is thrown at runtime.
 
 == Pre-Implementations ==
 
-All interface types provide a nested class called <code>Impl</code>. You can use the nested implementation class instead:
+All interface types provide a nested default implementor class called <code>Impl</code>. 
+Instead of implementing the Java interface, you can extend the nested implementor class:
 
 <source lang="java">
 // creating a custom class from pre-implementation
@@ -596,7 +598,7 @@ QRunnable runnable = new MyRunnable();
 = Resource System =
 
 Qt has a [https://doc.qt.io/qt-5/resources.html resource system] for storing icons and other resources in the application's executable or in libraries. 
-You can use this mechanism also in Java, however, using resources in compiled-in manner is not possible. You should deliver your rcc resource files along with your Java program or pack it into your jar files.
+You can use this mechanism also in Java, however, using resources in ''compiled-in manner'' is not possible. You should deliver your rcc resource files along with your Java program or pack it into your jar files.
 
 Alternatively, you can store your icons (and other resources) directly in a Java package and access it from classpath:
 
@@ -654,7 +656,7 @@ a <code>QNoImplementationException</code>.
 
 = Java and QML =
 
-QtJambi makes Java and [https://doc.qt.io/qt-5/qtqml-index.html QML] fully interoperable, you can use Java-defined classes in QML and vice verca.
+QtJambi makes Java and [https://doc.qt.io/qt-5/qtqml-index.html QML] fully interoperable. You can use Java-defined classes in QML and vice verca.
 
 == Initialization ==
 
@@ -678,7 +680,6 @@ Now, you can load qml code, for instance, by using <code>QQuickView</code>:
 
 <source lang="java">
 QQuickView view = new QQuickView();
-view.engine().addImportPath(QtUtilities.qtPrefix()+"/qml");
 view.setSource(QUrl.fromClassPath("com/myapplication/qml/Main.qml"));
 view.show();
 </source>
@@ -750,7 +751,7 @@ In this case, register the package without specifying a version:
 QmlTypes.registerPackage("com.mycompany.messaging");
 </source>
 
-By registering an entire package, all Java classes annotated as QML type are registered. Additionally, all *.qml files located in the registered package are registered as QML type. Annotating as QML type works similar to C++ but instead of preorpcessor macros use corresponding annotations:
+By registering an entire package, all Java classes annotated as QML type are registered. Additionally, all *.qml files located in the registered package are registered as QML type. Annotating as QML type works similar to C++ but instead of preprocessor macros use corresponding annotations:
 
 * [https://doc.qt.io/qt-5/qqmlengine.html#QML_ELEMENT <code>QML_ELEMENT</code>] &rarr; <code>@QmlElement</code>
 * [https://doc.qt.io/qt-5/qqmlengine.html#QML_NAMED_ELEMENT <code>QML_NAMED_ELEMENT</code>] &rarr; <code>@QmlNamedElement(name)</code>
@@ -780,7 +781,7 @@ public class Message extends QObject{
 == Java QML Modules ==
 
 Finally, you can bundle your custom Java QML classes into a JAR file and provide it as QML module.
-Therfore, QtJambi provides the '''jarimport''' plugin to be found in <code>build/platform-output/qml/QtJambi</code>. 
+Therfore, QtJambi provides the '''jarimport''' plugin to be found in the <code>utilities</code> folder of the platform binaries. 
 
 Create a jar file containing the Java package to be provided for QML import, e.g. <code>com.mycompany.messaging</code>.
 Then, create a directory path in the qml import location that matches your package subdirectories, e.g. <code><QTPREFIX>/qml/com/mycompany/messaging</code>
