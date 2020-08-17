@@ -4,9 +4,9 @@ Initializing Qt in C++ is done by creating an instance of <code>QCoreApplication
 <source lang="c++">
 // main method in C++
 int main(int argc, char* argv[]){
-	QApplication app(argc, argv);
-	return app.exec();
-	// finally, app is deleted when leaving scope
+    QApplication app(argc, argv);
+    return app.exec();
+    // finally, app is deleted when leaving scope
 }
 </source>
 
@@ -16,9 +16,9 @@ Also <code>exec()</code> is static.
 <source lang="Java">
 // main method in Java
 public static void main(String[] args) {
-	QApplication.initialize(args); // creating an instance of QApplication
-	QApplication.exec();
-	QApplication.shutdown(); // deleting instance of QApplication
+    QApplication.initialize(args); // creating an instance of QApplication
+    QApplication.exec();
+    QApplication.shutdown(); // deleting instance of QApplication
 }
 </source>
 
@@ -27,15 +27,15 @@ If you want to use your custom subclass of <code>QCoreApplication</code> (or <co
 <source lang="Java">
 import io.qt.widgets.*;
 public class MyApplication extends QApplication{
-	private MyApplication(String[] args){
-		super(args);
-	}
-	
-	public static void main(String[] args) {
-		QApplication.initialize(args, MyApplication::new); // creating an instance of MyApplication
-		QApplication.exec();
-		QApplication.shutdown(); // deleting instance of MyApplication
-	}
+    private MyApplication(String[] args){
+        super(args);
+    }
+    
+    public static void main(String[] args) {
+        QApplication.initialize(args, MyApplication::new); // creating an instance of MyApplication
+        QApplication.exec();
+        QApplication.shutdown(); // deleting instance of MyApplication
+    }
 }
 </source>
 
@@ -159,7 +159,7 @@ QObject parenthood avoids the garbage collection to delete the child objects of 
 
 <source lang="Java">
 try(QScopedPointer<QDialog> dialogPtr = QScopedPointer.disposing(new QDialog())){
-	dialogPtr.get().exec();
+    dialogPtr.get().exec();
 }
 </source>
 
@@ -197,15 +197,15 @@ Signals in C++ are methods prefixed by the key word <code>signals</code>.
 <source lang="c++">
 // defining signals in C++
 signals:
-	void stateChanged();
-	void textChanged(const QString& text);
-	void lengthChanged(int length, QPrivateSignal);
+    void stateChanged();
+    void textChanged(const QString& text);
+    void lengthChanged(int length, QPrivateSignal);
 
 // defining slots
 public slots:
-	void onStatechanged();
-	void onTextChanged(const QString& text);
-	void onLengthChanged(int length);
+    void onStatechanged();
+    void onTextChanged(const QString& text);
+    void onLengthChanged(int length);
 </source>
 
 In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
@@ -290,8 +290,8 @@ There are a couple of Qt classes providing overloaded signals, for instance, <co
 
 <source lang="c++">
 signals:
-	void valueChanged(int);
-	void valueChanged(const QString &);
+    void valueChanged(int);
+    void valueChanged(const QString &);
 </source>
 
 In the Java type <code>QSpinBox</code> there is only one signal "valueChanged" but you need to specify its actual type with <code>overload(...)</code>:
@@ -307,15 +307,15 @@ Therefore, the custom class needs to implement the interfaces <code>QtSignalEmit
 <source lang="java">
 public class NotifyingList<T> extends ArrayList<T> 
                               implements QtSignalEmitterInterface, QInstanceMemberSignals{
-	public final Signal1<T> added = new Signal1<>();
+    public final Signal1<T> added = new Signal1<>();
 
-	public boolean add(T t){
-		if(super.add(t)){
-			added.emit(t);
-			return true;
-		}
-		return false;
-	}
+    public boolean add(T t){
+        if(super.add(t)){
+            added.emit(t);
+            return true;
+        }
+        return false;
+    }
 }
 </source>
 
@@ -326,7 +326,7 @@ If you want to define a static signal use the signal classes from <code>QStaticM
 public final static QStaticMemberSignals.Signal1<String> textChanged = new QStaticMemberSignals.Signal1<>();
 
 public static void changeText(String text){
-	textChanged.emit(text);
+    textChanged.emit(text);
 }
 </source>
 
@@ -334,9 +334,9 @@ If you want to use signals in a local context use the signal classes from <code>
 
 <source lang="java">
 public void signalInsideMethod(){
-	QDeclarableSignals.Signal1<Integer, String> localSignal = new QDeclarableSignals.Signal1<>(String.class);
-	localSignal.connect(...);
-	localSignal.emit("test");
+    QDeclarableSignals.Signal1<Integer, String> localSignal = new QDeclarableSignals.Signal1<>(String.class);
+    localSignal.connect(...);
+    localSignal.emit("test");
 }
 </source>
 
@@ -393,9 +393,9 @@ changeOrientation.invoke(internalObject, Qt.Orientation.Horizontal);
 
 // dynamically casting to interface type
 if(internalObject.inherits(QPaintDevice.class)){
-	QPaintDevice paintDevice = internalType.cast(internalObject, QPaintDevice.class);
-	// this is even possible if (internalObject instanceof QPaintDevice)==false
-	// and (QPaintDevice)internalObject leads to ClassClastException
+    QPaintDevice paintDevice = internalType.cast(internalObject, QPaintDevice.class);
+    // this is even possible if (internalObject instanceof QPaintDevice)==false
+    // and (QPaintDevice)internalObject leads to ClassClastException
 }
 </source>
 
@@ -439,9 +439,9 @@ However, Qtjambi does not provide the convenience classes <code>QMutexLocker</co
 QReadWriteLock lock = new QReadWriteLock();
 
 try{
-	lock.lockForRead();
+    lock.lockForRead();
 }finally{
-	lock.unlock();
+    lock.unlock();
 }
 </source>
 
@@ -459,7 +459,7 @@ If you need to use a method of a <code>QObject</code> from another thread, use t
 <source lang="java">
 QComboBox comboBox = ...
 if(comboBox.thread() != QThread.currentThread())
-	QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
+    QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
 </source>
 
 = Interfaces =
@@ -472,8 +472,8 @@ QRunnable runnable;
 
 // creating annonymous class
 runnable = new QRunnable(){
-	@Override
-	public void run() {}
+    @Override
+    public void run() {}
 };
 
 // using lambda expression
@@ -481,15 +481,15 @@ runnable = ()->{};
 
 // creating a custom class
 class MyRunnable implements QRunnable{
-	@Override
-	public void run() {}
+    @Override
+    public void run() {}
 }
 runnable = new MyRunnable();
 
 // implementing the interface as subtype
 class MyRunnableWidget extends QWidget implements QRunnable{
-	@Override
-	public void run() {}
+    @Override
+    public void run() {}
 }
 runnable = new MyRunnableWidget();
 </source>
@@ -498,9 +498,9 @@ In the example code above, the class <code>MyRunnableWidget</code> combines a <c
 
 <source lang="c++">
 class MyRunnableWidget : public QWidget, public QRunnable{
-	Q_OBJECT
+    Q_OBJECT
 public: 
-	void run() override {}
+    void run() override {}
 };
 </source>
 
@@ -510,13 +510,13 @@ Some Qt interfaces provide non-trivial constructors. Since Java interfaces canno
 
 <source lang="java">
 public class MyLayoutItem implements QLayoutItem {
-	public MyLayoutItem(Qt.Alignment alignment){
-		QtUtilities.initializeNativeObject(this, 
-				QtArgument.begin(QLayoutItem.class)
-					  .add(alignment));
-	}
-	// implemented interface methods
-	// ...
+    public MyLayoutItem(Qt.Alignment alignment){
+        QtUtilities.initializeNativeObject(this, 
+                QtArgument.begin(QLayoutItem.class)
+                      .add(alignment));
+    }
+    // implemented interface methods
+    // ...
 }
 </source>
 
@@ -524,15 +524,15 @@ Here, <code>QtArgument</code> creates a stream of arguments subdivided by the im
 
 <source lang="java">
 public class MyLayoutItemObject extends QObject implements QLayoutItem {
-	public MyLayoutItemObject(QObject parent, Qt.Alignment alignment){
-		QtUtilities.initializeNativeObject(this, 
-				QtArgument.begin(QObject.class)
-					  .add(parent)
-					  .begin(QLayoutItem.class)
-					  .add(alignment));
-	}
-	// implemented interface methods
-	// ...
+    public MyLayoutItemObject(QObject parent, Qt.Alignment alignment){
+        QtUtilities.initializeNativeObject(this, 
+                QtArgument.begin(QObject.class)
+                      .add(parent)
+                      .begin(QLayoutItem.class)
+                      .add(alignment));
+    }
+    // implemented interface methods
+    // ...
 }
 </source>
 
@@ -544,27 +544,27 @@ the generated Qtjambi source code of the interface provides suitable code snippe
 
 <source lang="java">
 class MyGraphicsLayoutItem implements QGraphicsLayoutItem{
-	@QtUninvokable
-	protected void setGraphicsItem(QGraphicsItem item){
-		QGraphicsLayoutItem.MemberAccess.of(this).setGraphicsItem(item);
-	}
+    @QtUninvokable
+    protected void setGraphicsItem(QGraphicsItem item){
+        QGraphicsLayoutItem.MemberAccess.of(this).setGraphicsItem(item);
+    }
 
-	@QtUninvokable
-	protected void setOwnedByLayout(boolean ownedByLayout){
-		QGraphicsLayoutItem.MemberAccess.of(this).setOwnedByLayout(ownedByLayout);
-	}
+    @QtUninvokable
+    protected void setOwnedByLayout(boolean ownedByLayout){
+        QGraphicsLayoutItem.MemberAccess.of(this).setOwnedByLayout(ownedByLayout);
+    }
 
-	@QtUninvokable
-	protected QSizeF sizeHint(Qt.SizeHint which) {
-		return sizeHint(which, new QSizeF());
-	}
+    @QtUninvokable
+    protected QSizeF sizeHint(Qt.SizeHint which) {
+        return sizeHint(which, new QSizeF());
+    }
 
-	@QtUninvokable
-	protected QSizeF sizeHint(Qt.SizeHint which, QSizeF constraint){
-		return new QSizeF();
-	}
+    @QtUninvokable
+    protected QSizeF sizeHint(Qt.SizeHint which, QSizeF constraint){
+        return new QSizeF();
+    }
 
-	//...
+    //...
 }
 </source>
 
@@ -587,8 +587,8 @@ All interface types provide a nested class called <code>Impl</code>. You can use
 <source lang="java">
 // creating a custom class from pre-implementation
 class MyRunnable extends QRunnable.Impl{
-	@Override
-	public void run() {}
+    @Override
+    public void run() {}
 }
 QRunnable runnable = new MyRunnable();
 </source>
@@ -698,17 +698,17 @@ There are two requirements for Java classes to run with QML:
 : <div>
 <source lang="java">
 public class Message extends QObject{
-	private final String author;
-	private final QDateTime creationDate;
+    private final String author;
+    private final QDateTime creationDate;
 
-	private Message(QDeclarativeConstructor dc) throws IllegalAccessException {
-		super(dc);
-	}
-	
-	public String author() { return author; }
-	public void setAuthor(String author) { this.author = author; }
-	public QDateTime creationDate() { return creationDate; }
-	public void setCreationDate(QDateTime creationDate) { this.creationDate = creationDate; }
+    private Message(QDeclarativeConstructor dc) throws IllegalAccessException {
+        super(dc);
+    }
+    
+    public String author() { return author; }
+    public void setAuthor(String author) { this.author = author; }
+    public QDateTime creationDate() { return creationDate; }
+    public void setCreationDate(QDateTime creationDate) { this.creationDate = creationDate; }
 }
 </source>
 The <code>QDeclarativeConstructor</code> parameter is an internal constructor marker and needs to be passed through to the super constructor.
@@ -721,8 +721,8 @@ This allows you to use the Java-defined type in QML:
 import com.mycompany.messaging 1.5
 
 Message {
-	author: "Amelie"
-	creationDate: new Date()
+    author: "Amelie"
+    creationDate: new Date()
 }
 </source>
 
@@ -773,7 +773,7 @@ import io.qt.qml.util.*;
 @QmlElement
 @QmlAddedInMinorVersion(5)
 public class Message extends QObject{
-	// constructor, properties, getters and setters see above
+    // constructor, properties, getters and setters see above
 }
 </source>
 
