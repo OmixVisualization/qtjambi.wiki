@@ -50,6 +50,14 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Finally, find all Java libraries in directory `deployment` and all native libraries in the platform, compiler and configuration specific subdirectory, e.g. `win64/msvc2019x64/release`.
 
+## JDK 1.8 Build
+
+If you need Java binaries for JDK 1.8 you could use the platform dependent libraries from the official release and only generate and compile the Java parts. Therefore, use the command:
+
+`> ant generator library.java`
+
+* Finally, find all Java libraries for JDK 1.8 in directory `deployment`.
+
 # QtJambi Modules
 
 Following Qt modules are available in QtJambi:
