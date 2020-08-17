@@ -420,8 +420,8 @@ Thread qtThreadAsJava = qtThread.javaThread();
 </source>
 
 ; Remarks:
-: - The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
-: - The Java thread features ''uncaught exception handler'', ''context class loader'', ''thread group'' and ''thread name'' are made available in <code>QThread</code>. 
+:* The native methods <code>QThread::wait(...)</code> have been renamed in Java to <code>QThread.join(...)</code>.
+:* The Java thread features ''uncaught exception handler'', ''context class loader'', ''thread group'' and ''thread name'' are made available in <code>QThread</code>. 
 
 == Thread Synchronization ==
 
