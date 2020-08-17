@@ -1,6 +1,6 @@
 = First Example Application =
 
-Add '''qtjambi-5.15.jar''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
+Add '''[https://github.com/OmixVisualization/qtjambi5/releases/download/v5.15/qtjambi-5.15.jar qtjambi-5.15.jar]''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
 Create a file '''Test.java''' containing the following code:
 <source lang="java">
@@ -17,19 +17,13 @@ public class Test {
 Compile the file:
 
 <source lang="powershell">
-javac -cp QtJambi\deployment\qtjambi-5.15.jar Test.java
+javac -cp qtjambi-5.15.jar Test.java
 </source>
 
-Execute the example program:
+For execution you need the platform dependent binaries of QtJambi. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the bin folder. Use the '''PATH''' environment or the Java runtime property '''java.library.path''' to make this folder known to Java. The example program can be executed this way:
 
 <source lang="powershell">
-java -cp QtJambi\deployment\qtjambi-5.15.jar;QtJambi\deployment\qtjambi-native-win64-msvc2019x64-5.15.0.jar;. Test
-</source>
-
-Alternatively, specify the location of Qt and QtJambi libraries as java library path:
-
-<source lang="powershell">
-java -cp QtJambi\deployment\qtjambi-5.15.jar;. -Djava.library.path=QtJambi\deployment\win64\msvc2019x64\release\bin Test
+java -cp qtjambi-5.15.jar;. -Djava.library.path=bin Test
 </source>
 
 In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
