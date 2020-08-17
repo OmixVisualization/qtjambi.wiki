@@ -20,7 +20,7 @@ Compile the file:
 javac -cp qtjambi-5.15.jar Test.java
 </source>
 
-For execution you need the platform dependent binaries of QtJambi. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the bin folder. Use the '''PATH''' environment ('''LD_LIBRARY_PATH''' on Linux, '''DYLD_LIBRARY_PATH''' on macOS) or the Java runtime property '''java.library.path''' to make this folder known to Java. The example program can be executed this way:
+For execution you need the platform dependent binaries of QtJambi. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the <code>bin</code> folder (<code>lib</code> folder on Linux and macOS). Use the '''PATH''' environment ('''LD_LIBRARY_PATH''' on Linux, '''DYLD_LIBRARY_PATH''' on macOS) or the Java runtime property '''java.library.path''' to make this folder known to Java. The example program can be executed this way:
 
 <source lang="powershell">
 java -cp qtjambi-5.15.jar;. -Djava.library.path=bin Test
