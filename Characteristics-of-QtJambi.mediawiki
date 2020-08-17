@@ -281,7 +281,7 @@ Emitting a signal in Java is done by the signal's <code>emit()</code> method. Pr
 <source lang="java">
 this.statechanged.emit();
 this.textChanged.emit("new text");
-this.emit(this.sizeChanged, new QSize(3,5));
+this.emit(this.lengthChanged, 5);
 </source>
 
 == Overloaded Signals ==
@@ -857,5 +857,3 @@ QSqlQuery query = new QSqlQuery(db);
 query.prepare("SELECT * FROM qtjambi");
 query.exec();
 </source>
-
-
