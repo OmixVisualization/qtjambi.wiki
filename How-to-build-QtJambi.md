@@ -1,7 +1,7 @@
 # Requirements
 * [Apache Ant](https://ant.apache.org/) (min. 1.10.x)
 * Java Development Kit (e.g. [OpenJDK](https://adoptopenjdk.net/), tested with Java 1.8 and 14)
-* Qt 5.15 (using the Qt Online Installer)
+* Qt 5.15 or 6.0 (using the Qt Online Installer)
 * C++ compiler (XCode, Clang, MinGW, MSVC2019)
 * chrpath (Linux only)
 
@@ -18,11 +18,11 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Set paths:
 
-`> set JAVA_HOME=path to your java jdk`
+`> set JAVA_HOME_TARGET=path to your java jdk`
 
 `> set PATH=...\apache-ant-1.10.3\bin;%PATH%`
 
-`> set QTDIR=C:\Qt\5.15.0\msvc2019_64`
+`> set QTDIR=C:\Qt\6.0.0\msvc2019_64`
 
 ## Linux and macOS
 
@@ -30,7 +30,7 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 * Set paths:
 
-`> export JAVA_HOME=path to your java jdk`
+`> export JAVA_HOME_TARGET=path to your java jdk`
 
 `> export QTDIR=/opt/Qt/5.15.0/gcc_64`
 
@@ -52,15 +52,18 @@ Edit property `qtjambi.skipped.modules` in `build.properties` to exclude Qt modu
 
 ## JDK 1.8 Build
 
-If you need Java binaries for JDK 1.8 you could use the platform dependent libraries from the official release and only generate and compile the Java parts. Therefore, use the command:
+If you want to build Java binaries for JDK 1.8 initially set path to a coresponding JDK in addition to a JDK 11 or higher:
 
-`> ant generator library.java`
+`> set JAVA8_HOME_TARGET=path to your java jdk 1.8`
 
-* Finally, find all Java libraries for JDK 1.8 in directory `deployment`.
+or
+
+`> export JAVA8_HOME_TARGET=path to your java jdk 1.8`
+
 
 # QtJambi Modules
 
-Following Qt modules are available in QtJambi:
+Following **Qt5** modules are available in QtJambi:
 
 ## Qt Essentials
 
@@ -81,6 +84,7 @@ Following Qt modules are available in QtJambi:
 * [QtGamepad](https://doc.qt.io/qt-5/qtgamepad-index.html) in **qtjambi-gamepad-5.15.jar**
 * [QtHelp](https://doc.qt.io/qt-5/qthelp-index.html) in **qtjambi-help-5.15.jar**
 * [QtLocation](https://doc.qt.io/qt-5/qtlocation-index.html) in **qtjambi-location-5.15.jar**
+* [QtNfc](https://doc.qt.io/qt-5/qtnfc-index.html) in **qtjambi-nfc-5.15.jar**
 * [QtNetworkAuth](https://doc.qt.io/qt-5/qtnetworkauth-index.html) in **qtjambi-networkauth-5.15.jar**
 * [QtPositioning](https://doc.qt.io/qt-5/qtpositioning-index.html) in **qtjambi-positioning-5.15.jar**
 * [QtPrintSupport](https://doc.qt.io/qt-5/qtprintsupport-index.html) in **qtjambi-printsupport-5.15.jar**
@@ -102,6 +106,10 @@ Following Qt modules are available in QtJambi:
 * [QtWebView](https://doc.qt.io/qt-5/qtwebview-index.html) in **qtjambi-webview-5.15.jar**
 * [QtXml](https://doc.qt.io/qt-5/qtxml-index.html) in **qtjambi-xml-5.15.jar**
 * [QtXmlPatterns](https://doc.qt.io/qt-5/qtxmlpatterns-index.html) in **qtjambi-xmlpatterns-5.15.jar**
+* [QtCharts](https://doc.qt.io/qt-5/qtcharts-index.html) in **qtjambi-charts-5.15.jar**
+* [QtDataVisualization](https://doc.qt.io/qt-5/qtdatavisualization-index.html) in **qtjambi-datavisualization-5.15.jar**
+* [QtQuick3D](https://doc.qt.io/qt-5/qtquick3d-index.html) in **qtjambi-quick3d-5.15.jar**
+* [QtDesigner](https://doc.qt.io/qt-5/qtdesigner-manual.html) in **qtjambi-designer-5.15.jar**
 
 ## Platform Dependent Features
 
@@ -120,3 +128,44 @@ Following Qt modules are available in QtJambi:
 * [Qt3DQuick](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dquick-5.15.jar**
 * [Qt3DQuickExtras](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dquickextras-5.15.jar**
 * [Qt3DQuickScene3D](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dquickscene2d-5.15.jar**
+
+Following **Qt6** modules are available in QtJambi:
+
+#### Qt Essentials
+
+* [QtCore](https://doc.qt.io/qt-6/qtcore-index.html), [QtGui](https://doc.qt.io/qt-6/qtgui-index.html) and [QtWidgets](https://doc.qt.io/qt-6/qtwidgets-index.html) in **qtjambi-6.0.jar**
+* [QtDBus](https://doc.qt.io/qt-6/qtdbus-index.html) in **qtjambi-dbus-6.0.jar**
+* [QtNetwork](https://doc.qt.io/qt-6/qtnetwork-index.html) in **qtjambi-network-6.0.jar**
+* [QtQml](https://doc.qt.io/qt-6/qtqml-index.html) in **qtjambi-qml-6.0.jar**
+* [QtQuick](https://doc.qt.io/qt-6/qtquick-index.html) in **qtjambi-quick-6.0.jar**
+* [QtQuickControls2](https://doc.qt.io/qt-6/qtquickcontrols-index.html) in **qtjambi-quickcontrols-6.0.jar**
+* [QtTest](https://doc.qt.io/qt-6/qttest-index.html) in **qtjambi-test-6.0.jar**
+
+#### Qt6 Add-Ons
+
+* [QtConcurrent](https://doc.qt.io/qt-6/qtconcurrent-index.html) in **qtjambi-concurrent-6.0.jar**
+* [QtHelp](https://doc.qt.io/qt-6/qthelp-index.html) in **qtjambi-help-6.0.jar**
+* [QtOpenGL](https://doc.qt.io/qt-6/qtopengl-index.html) in **qtjambi-opengl-6.0.jar**
+* [QtOpenGLWidgets](https://doc.qt.io/qt-6/qtopenglwidgets-module.html) in **qtjambi-openglwidgets-6.0.jar**
+* [QtPrintSupport](https://doc.qt.io/qt-6/qtprintsupport-index.html) in **qtjambi-printsupport-6.0.jar**
+* [QtQuick3D](https://doc.qt.io/qt-6/qtquick3d-index.html) in **qtjambi-quick3d-6.0.jar**
+* [QtQuickWidgets](https://doc.qt.io/qt-6/qtquickwidgets-module.html) in **qtjambi-quickwidgets-6.0.jar**
+* [QtSql](https://doc.qt.io/qt-6/qtsql-index.html) in **qtjambi-sql-6.0.jar**
+* [QtSvg](https://doc.qt.io/qt-6/qtsvg-index.html) in **qtjambi-svg-6.0.jar**
+* [QtUITools](https://doc.qt.io/qt-6/qtuitools-index.html) in **qtjambi-uitools-6.0.jar**
+* [QtXml](https://doc.qt.io/qt-6/qtxml-index.html) in **qtjambi-xml-6.0.jar**
+* [QtNetworkAuth](https://doc.qt.io/qt-6/qtnetworkauth-index.html) in **qtjambi-networkauth-6.0.jar**
+* [QtDesigner](https://doc.qt.io/qt-6/qtdesigner-manual.html) in **qtjambi-designer-6.0.jar**
+
+#### Qt3D
+
+* [Qt3DCore](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dcore-6.0.jar**
+* [Qt3DRender](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3drender-6.0.jar**
+* [Qt3DAnimation](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3danimation-6.0.jar**
+* [Qt3DExtras](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dextras-6.0.jar**
+* [Qt3DInput](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dinput-6.0.jar**
+* [Qt3DLogic](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dlogic-6.0.jar**
+* [Qt3DQuick](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dquick-6.0.jar**
+* [Qt3DQuickExtras](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dquickextras-6.0.jar**
+* [Qt3DQuickScene3D](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dquickscene2d-6.0.jar**
+
