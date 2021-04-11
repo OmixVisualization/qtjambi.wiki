@@ -61,7 +61,7 @@ or
 `> export JAVA8_HOME_TARGET=path to your java jdk 1.8`
 
 
-# QtJambi Modules
+# Qt5 Modules
 
 Following **Qt5** modules are available in QtJambi:
 
@@ -129,9 +129,11 @@ Following **Qt5** modules are available in QtJambi:
 * [Qt3DQuickExtras](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dquickextras-5.15.jar**
 * [Qt3DQuickScene3D](https://doc.qt.io/qt-5/qt3d-index.html) in **qtjambi-qt3dquickscene2d-5.15.jar**
 
+# Qt6 Modules
+
 Following **Qt6** modules are available in QtJambi:
 
-#### Qt Essentials
+## Qt Essentials
 
 * [QtCore](https://doc.qt.io/qt-6/qtcore-index.html), [QtGui](https://doc.qt.io/qt-6/qtgui-index.html) and [QtWidgets](https://doc.qt.io/qt-6/qtwidgets-index.html) in **qtjambi-6.0.jar**
 * [QtDBus](https://doc.qt.io/qt-6/qtdbus-index.html) in **qtjambi-dbus-6.0.jar**
@@ -141,7 +143,7 @@ Following **Qt6** modules are available in QtJambi:
 * [QtQuickControls2](https://doc.qt.io/qt-6/qtquickcontrols-index.html) in **qtjambi-quickcontrols-6.0.jar**
 * [QtTest](https://doc.qt.io/qt-6/qttest-index.html) in **qtjambi-test-6.0.jar**
 
-#### Qt6 Add-Ons
+## Qt Add-Ons
 
 * [QtConcurrent](https://doc.qt.io/qt-6/qtconcurrent-index.html) in **qtjambi-concurrent-6.0.jar**
 * [QtHelp](https://doc.qt.io/qt-6/qthelp-index.html) in **qtjambi-help-6.0.jar**
@@ -157,7 +159,7 @@ Following **Qt6** modules are available in QtJambi:
 * [QtNetworkAuth](https://doc.qt.io/qt-6/qtnetworkauth-index.html) in **qtjambi-networkauth-6.0.jar**
 * [QtDesigner](https://doc.qt.io/qt-6/qtdesigner-manual.html) in **qtjambi-designer-6.0.jar**
 
-#### Qt3D
+## Qt3D
 
 * [Qt3DCore](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3dcore-6.0.jar**
 * [Qt3DRender](https://doc.qt.io/qt-6/qt3d-index.html) in **qtjambi-qt3drender-6.0.jar**
