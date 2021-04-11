@@ -20,12 +20,14 @@ Compile the file:
 javac -cp qtjambi-5.15.jar Test.java
 </source>
 
-For execution you need the platform dependent binaries of QtJambi. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the <code>bin</code> folder (<code>lib</code> folder on Linux and macOS). Use the '''PATH''' environment ('''LD_LIBRARY_PATH''' on Linux, '''DYLD_LIBRARY_PATH''' on macOS) or the Java runtime property '''java.library.path''' to make this folder known to Java. The example program can be executed this way:
+For execution you need the platform dependent binaries of **QtJambi**. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the <code>bin</code> folder (<code>lib</code> folder on Linux and macOS). Additionally, you need **Qt**. Use the [Qt installer](https://www.qt.io/download-qt-installer) to install Qt on your system. Make sure you are using the same Qt version and QtJambi version (e.g. 5.15 or 6.0).
+
+When running a QtJambi application you have to make the locations of Qt and QtJambi libraries known to Java. Therefore, use the '''PATH''' environment ('''LD_LIBRARY_PATH''' on Linux, '''DYLD_LIBRARY_PATH''' on macOS) or the Java runtime property '''java.library.path'''. The example program can be executed this way:
 
 <source lang="powershell">
-java -cp qtjambi-5.15.jar;. -Djava.library.path=bin Test
+java -cp qtjambi-6.0.jar;. -Djava.library.path=C:\Qt\6.0.0\msvc2019_64\bin;bin Test
 </source>
 
-In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-5/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
+In general, you can start learning how to use Qt in Java [as it is introduced for C++](https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications). There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
 
 See [https://www.omix-visualization.com/qtjambidocs/ QtJambi API Reference Documentation]
