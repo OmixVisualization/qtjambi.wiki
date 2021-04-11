@@ -28,6 +28,6 @@ When running a QtJambi application you have to make the locations of Qt and QtJa
 java -cp qtjambi-6.0.jar;. -Djava.library.path=C:\Qt\6.0.0\msvc2019_64\bin;bin Test
 </source>
 
-In general, you can start learning how to use Qt in Java [as it is introduced for C++](https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications). There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
+In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
 
 See [https://www.omix-visualization.com/qtjambidocs/ QtJambi API Reference Documentation]
