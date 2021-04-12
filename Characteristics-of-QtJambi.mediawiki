@@ -154,7 +154,7 @@ mapOfIntegers.insert("first", QList.of(1, 2, 3));
 
 QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> implements <code>java.util.List</code> and <code>QMap</code> implements <code>java.util.Map</code>.
 
-All Qt functions with container parameters accept lightweight Java containers as well, for instance, <code>QWidget::addActions(QList&lt;QAction*&gt;)</code>
+All Qt functions with container parameters accept lightweight Java containers as well, for instance, <code>QWidget::addActions(QList<QAction*>)</code>
 maps to <code>QWidget.addActions(java.util.Collection<QAction>)</code>.
 
 == QVariant ==
