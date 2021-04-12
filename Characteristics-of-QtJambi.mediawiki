@@ -46,9 +46,9 @@ In these methods, C++ primitive types are mapped to the corresponding Java primi
 
 == Strings ==
 
-The Qt classes <code>QString</code>, <code>QStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java string.
+The Qt classes <code>QString</code>, <code>QLatin1String</code>, <code>QStringView</code>, <code>QUtf8StringView</code>, <code>QAnyStringView</code> and <code>QStringRef</code> are mapped to <code>java.lang.String</code>. Also in many cases <code>const char*</code> is used as Java String.
 
-The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> or <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.join(Collection<String> stringList, String sep)</code> joining a list of strings.
+The class <code>io.qt.core.QString</code> provides static methods corresponding to <code>QString</code> C++ methods not vailable in Java strings, e.g. <code>QString.split(String string, QRegularExpression sep)</code> splitting a string accotding to a regular expression.
 
 == Enums and Flags ==
 
@@ -114,16 +114,45 @@ ec.setCustomType(value -> value < 0.5 ? 0.2 : 0.8);
 Qt provides following container types:
 * <code>QList</code>
 * <code>QQueue</code>
-* <code>QVector</code>
 * <code>QStack</code>
-* <code>QLinkedList</code>
+* <code>QSet</code>
 * <code>QHash</code>
 * <code>QMap</code>
 * <code>QMultiHash</code>
 * <code>QMultiMap</code>
-QtJambi provides wrappers to all of these types, however, these wrappers are only accessors to existing native containers. You cannot create an instance of <code>QList</code> etc. in Java. Use the Java containers from <code>java.util</code> package instead. 
+* [<code>QVector</code> (Qt5 only)]
+* [<code>QLinkedList</code> (Qt5 only)]
 
-QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> inherits <code>java.util.List</code> and <code>QMap</code> inherits <code>java.util.Map</code>.
+These types are all available as Java class in QtJambi. However, when instantiating such a container class, you need to specify the element type in the constructor. Example:
+
+<source lang="c++">
+// using containers in C++
+QSet<int> intSet;
+intSet << 1 << 2 << 3;
+
+QList<double> doubleList{1.0, 2.0, 3.0};
+
+QMap<QString,QList<int>> mapOfIntegers;
+mapOfIntegers["first"] = QList<int>{1, 2, 3};
+</source>
+
+<source lang="java">
+// using containers in Java
+QSet<Integer> intSet = new QSet<>(int.class);
+intSet.append(1);
+intSet.append(2);
+intSet.append(3);
+
+QList<Double> doubleList = QList.of(1.0, 2.0, 3.0);
+
+QMap<QString,QList<Integer>> mapOfIntegers = new QMap<>(String.class, QMetaType.fromType(QList.class, QMetaType.fromType(int.class)));
+mapOfIntegers.insert("first", QList.of(1, 2, 3));
+</source>
+
+QtJambi container wrapper classes are fully compatible with Java containers, for instance, <code>QList</code> implements <code>java.util.List</code> and <code>QMap</code> implements <code>java.util.Map</code>.
+
+All Qt functions with container parameters accept lightweight Java containers as well, for instance, <code>QWidget::addActions(QList&lt;QAction*&gt;)</code>
+maps to <code>QWidget.addActions(java.util.Collection<QAction>)</code>.
 
 == QVariant ==
 
