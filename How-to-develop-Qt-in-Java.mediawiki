@@ -30,4 +30,5 @@ java -cp qtjambi-6.0.jar;. -Djava.library.path=C:\Qt\6.0.0\msvc2019_64\bin;bin T
 
 In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
 
-See [https://www.omix-visualization.com/qtjambidocs/ QtJambi API Reference Documentation]
+See [https://www.omix-visualization.com/qtjambidocs/5.15.2 QtJambi 5.15 API Reference Documentation]
+and [https://www.omix-visualization.com/qtjambidocs/6.0 QtJambi 6.0 API Reference Documentation]
