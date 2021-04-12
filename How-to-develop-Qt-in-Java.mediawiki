@@ -2,7 +2,7 @@
 
 Add '''[https://github.com/OmixVisualization/qtjambi/releases/download/v5.0/qtjambi-5.15.jar qtjambi-5.15.jar]''' / '''[https://github.com/OmixVisualization/qtjambi/releases/download/v5.0/qtjambi-6.0.jar qtjambi-6.0.jar]''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
-Create a file '''Test.java''' containing the following code6
+Create a file '''Test.java''' containing the following code
 <source lang="java">
 import io.qt.widgets.*;
 public class Test {
@@ -26,6 +26,12 @@ When running a QtJambi application you have to make the locations of Qt and QtJa
 
 <source lang="powershell">
 java -cp qtjambi-6.0.jar;. -Djava.library.path=C:\Qt\6.0.0\msvc2019_64\bin;bin Test
+</source>
+
+On **macOS** you need to use the start parameter <code>-XstartOnFirstThread</code>:
+
+<source lang="bash">
+java -XstartOnFirstThread -cp qtjambi-6.0.jar:. -Djava.library.path=/Libraries/Qt/6.0.0/msvc2019_64/lib:lib Test
 </source>
 
 In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
