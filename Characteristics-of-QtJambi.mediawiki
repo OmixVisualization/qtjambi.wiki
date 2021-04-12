@@ -378,7 +378,7 @@ Non-QObject member signals as well as static and local signals do not use the un
 
 QtJambi automatically detects properties by looking for typical getters and setters. For instance, if the class has two methods <code>int getFoo()</code> and <code>void setFoo(int)</code> the class is considered to have a property called "foo".
 
-All features supported by [https://doc.qt.io/qt-5/properties.html Qt properties] are also available in QtJambi:
+All features supported by [https://doc.qt.io/qt-6/properties.html Qt properties] are also available in QtJambi:
 
 <source lang="java">
 @QtPropertyNotify(name="text")
@@ -397,12 +397,16 @@ public final void clearText(){...}
 ...creates a property "text" with reader, writer, resetter and notify signal.
 
 Further annotations reflect the corresponding features of Qt properties:
+* <code>@QtPropertyMember</code>
 * <code>@QtPropertyRequired</code>
 * <code>@QtPropertyScriptable</code>
 * <code>@QtPropertyStored</code>
 * <code>@QtPropertyUser</code>
 * <code>@QtPropertyConstant</code>
 * <code>@QtPropertyDesignable</code>
+* <code>@QtPropertyBindable</code> (Qt6 only)
+
+Qt6 provides <code>QProperty</code> as bindable property member.
 
 == Dynamic Member Access ==
 
