@@ -120,8 +120,8 @@ Qt provides following container types:
 * <code>QMap</code>
 * <code>QMultiHash</code>
 * <code>QMultiMap</code>
-* [<code>QVector</code> (Qt5 only)]
-* [<code>QLinkedList</code> (Qt5 only)]
+* <code>QVector</code> (Qt5 only)
+* <code>QLinkedList</code> (Qt5 only)
 
 These types are all available as Java class in QtJambi. However, when instantiating such a container class, you need to specify the element type in the constructor. Example:
 
