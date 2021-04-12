@@ -498,6 +498,10 @@ if(comboBox.thread() != QThread.currentThread())
     QMetaObject.invokeMethod(comboBox::clear, Qt.ConnectionType.BlockingQueuedConnection);
 </source>
 
+You can switch of thread affinity checks with the Java start parameter <code>-Dqt.disable.thread.affinity.check=true</code>. 
+This increases performance but leads to hard crashes in case of thread affinity breaches. It is recommended to test your application with enabled thread affinity checks
+and to disable these checks in release/productive mode.
+
 = Interfaces =
 
 The Qt type system provides many interfaces, i.e. C++ classes with pure virtual functions that are intended to be implemented in a multi-inheritance context. For instance, the type <code>QPaintDevice</code> is implemented by the <code>QObject</code> subclass <code>QWidget</code> as well as by 
