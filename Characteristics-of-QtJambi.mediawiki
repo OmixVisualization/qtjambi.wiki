@@ -372,7 +372,7 @@ public void signalInsideMethod(){
 }
 </source>
 
-Non-QObject member signals as well as static and local signals do not use the underlying meta-object system but are bsed on a lightweight Java implementation.
+Non-QObject member signals as well as static and local signals do not use the underlying meta-object system but are based on lightweight Java implementation.
 
 == Properties ==
 
