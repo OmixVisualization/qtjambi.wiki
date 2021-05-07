@@ -1,6 +1,6 @@
 = First Example Application =
 
-Add '''[https://github.com/OmixVisualization/qtjambi/releases/download/v5.0/qtjambi-5.15.jar qtjambi-5.15.jar]''' / '''[https://github.com/OmixVisualization/qtjambi/releases/download/v5.0/qtjambi-6.0.jar qtjambi-6.x.jar]''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
+Add '''[https://github.com/OmixVisualization/qtjambi/releases/download/v6.0/qtjambi-5.15.jar qtjambi-5.15.jar]''' / '''[https://github.com/OmixVisualization/qtjambi/releases/download/v6.1/qtjambi-6.1.jar qtjambi-6.x.jar]''' to the classpath of your Java project containing the most essential Qt Core, Gui and Widgets modules.
 
 Create a file '''Test.java''' containing the following code
 <source lang="java">
