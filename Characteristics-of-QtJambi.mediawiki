@@ -872,8 +872,8 @@ QPluginLoader.registerStaticPluginFunction(CustomImageIOPlugin.class, Map.of("Ke
 
 == Custom Plugin Libraries ==
 
-If you want to provide a custom plugin as jar library you need to provide a platform dependent loader library along with the jar file.
-Therefore, use the <i>QtJambi plugin deployer tool</i> to prepare the loader library. Download '''qtjambi-plugindeployer.jar''' from the release of your choice along with the platform dependent '''tools binaries'''. Extract the binaries to a directory called <code>utilities</code>. Call the plugin deployer as shown below. Make sure the library path points to the ''Qt'' and ''QtJambi'' libraries:
+If you want to provide a custom plugin as jar library you need to provide a platform-dependent loader library along with the jar file.
+Therefore, use the <i>QtJambi plugin deployer tool</i> to prepare the loader library. Download '''qtjambi-plugindeployer.jar''' from the release of your choice along with the platform-dependent '''tools binaries'''. Extract the binaries to a directory called <code>utilities</code>. Call the plugin deployer as shown below. Make sure the library path points to the ''Qt'' and ''QtJambi'' libraries:
 
 <source lang="shell">
 java -cp qtjambi-plugindeployer-6.1.jar:qtjambi-6.1.jar 
