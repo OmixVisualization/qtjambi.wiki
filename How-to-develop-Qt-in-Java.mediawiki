@@ -28,13 +28,14 @@ When running a QtJambi application you have to make the locations of Qt and QtJa
 java -cp qtjambi-6.1.jar;. -Djava.library.path=C:\Qt\6.1.0\msvc2019_64\bin;bin Test
 </source>
 
-On **macOS** you need to use the start parameter <code>-XstartOnFirstThread</code>:
+On ''macOS'' you need to use the start parameter <code>-XstartOnFirstThread</code>:
 
 <source lang="bash">
 java -XstartOnFirstThread -cp qtjambi-6.1.jar:. -Djava.library.path=/Libraries/Qt/6.1.0/msvc2019_64/lib:lib Test
 </source>
 
-In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are introduced [[Characteristics-of-QtJambi|here]].
+In general, you can start learning how to use Qt in Java [https://doc.qt.io/qt-6/gettingstarted.html#create-your-first-applications as it is introduced for C++]. There are a couple of specifics for QtJambi that are [[Characteristics-of-QtJambi|introduced here]].
+Instead of starting your program with a java command as shown above you can deploy your application as executable [[How-to-deploy-QtJambi-applications|as described here]].
 
 See [https://www.omix-visualization.com/qtjambidocs/5.15.2 QtJambi 5.15 API Reference Documentation]
 and [https://www.omix-visualization.com/qtjambidocs/latest QtJambi 6.x API Reference Documentation]
