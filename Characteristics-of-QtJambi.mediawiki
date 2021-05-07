@@ -894,7 +894,7 @@ The <b>metadata.json</b> file contains the keys of the plugin and additional met
 }
 </source>
 
-QtJambi plugin deployer tool saves the prepared library and the jar file in the speciied output directory.
+QtJambi plugin deployer tool saves the prepared library and the jar file in the specified output directory.
 
 == JDBC Plugin ==
 
