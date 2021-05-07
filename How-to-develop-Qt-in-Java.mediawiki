@@ -20,7 +20,7 @@ Compile the file:
 javac -cp qtjambi-5.15.jar Test.java
 </source>
 
-For execution you need the platform dependent binaries of **QtJambi**. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the <code>bin</code> folder (<code>lib</code> folder on Linux and macOS). Additionally, you need **Qt**. Use the [https://www.qt.io/download-qt-installer Qt installer] to install Qt on your system. Make sure you are using the same Qt version and QtJambi version (e.g. 5.15 or 6.x).
+For execution you need the platform dependent binaries of ''QtJambi''. For instance, if you are working on Windows download and unpack the win64 binaries. The required DLLs are to be found in the <code>bin</code> folder (<code>lib</code> folder on Linux and macOS). Additionally, you need ''Qt''. Use the [https://www.qt.io/download-qt-installer Qt installer] to install Qt on your system. Make sure you are using the same Qt version and QtJambi version (e.g. 5.15 or 6.x).
 
 When running a QtJambi application you have to make the locations of Qt and QtJambi libraries known to Java. Therefore, use the '''PATH''' environment ('''LD_LIBRARY_PATH''' on Linux, '''DYLD_LIBRARY_PATH''' on macOS) or the Java runtime property '''java.library.path'''. The example program can be executed this way:
 
