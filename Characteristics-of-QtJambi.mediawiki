@@ -145,7 +145,7 @@ intSet.append(3);
 
 QList<Double> doubleList = QList.of(1.0, 2.0, 3.0);
 
-QMap<QString,QList<Integer>> mapOfIntegers = new QMap<>(String.class, 
+QMap<String,QList<Integer>> mapOfIntegers = new QMap<>(String.class, 
                                                         QMetaType.fromType(
                                                                   QList.class, 
                                                                   QMetaType.fromType(int.class)));
