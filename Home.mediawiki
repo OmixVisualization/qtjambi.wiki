@@ -1,6 +1,8 @@
 = Welcome to the QtJambi wiki! =
 
-<img src="/OmixVisualization/qtjambi/blob/master/QtJambi_logo_2020.svg" style="float:right scale:0.2"/>
+<div style="float:right scale:0.2">
+<img src="/OmixVisualization/qtjambi/blob/master/QtJambi_logo_2020.svg"/>
+</div>
 
 QtJambi is Qt bindings for the Java programming language originally developed by Trolltech, the predecessor of The Qt Company.
 The successive open source project provides bindings of Qt5 and Qt6 releases for latest Java JDK versions.
