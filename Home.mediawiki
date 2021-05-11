@@ -7,4 +7,4 @@ The successive open source project provides bindings of Qt5 and Qt6 releases for
 # [[How-to-develop-Qt-in-Java|How to develop with QtJambi]]
 # [[Characteristics-of-QtJambi|Characteristics of QtJambi]]
 # [[How-to-deploy-QtJambi-applications|How to deploy QtJambi applications]]
-# [https://www.omix-visualization.com/qtjambidocs/ QtJambi API Reference Documentation]
+# [https://doc.qtjambi.io/latest QtJambi API Reference Documentation]
