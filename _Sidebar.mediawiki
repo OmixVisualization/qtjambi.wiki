@@ -2,4 +2,4 @@
 * [[How-to-develop-Qt-in-Java|How to develop with QtJambi]]
 * [[Characteristics-of-QtJambi|Characteristics of QtJambi]]
 * [[How-to-deploy-QtJambi-applications|How to deploy QtJambi applications]]
-* [https://www.omix-visualization.com/qtjambidocs/latest QtJambi API Reference Documentation]
+* [http://doc.qtjambi.io/latest QtJambi API Reference Documentation]
