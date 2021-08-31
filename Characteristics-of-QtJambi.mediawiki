@@ -39,6 +39,8 @@ public class MyApplication extends QApplication{
 }
 </source>
 
+Make sure to remove all top-level widgets of your application prior to <code>QApplication.shutdown();</code> either by setting the variable to <code>null</code> or by disposing the object (<code>widget.dispose()</code>).
+
 = Qt Types and Java Types =
 
 Almost all Qt C++ object and value types have counterparts in Java. The Java classes provide all methods of the native Qt classes.
