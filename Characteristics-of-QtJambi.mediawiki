@@ -39,7 +39,7 @@ public class MyApplication extends QApplication{
 }
 </source>
 
-Make sure to remove all top-level widgets of your application prior to <code>QApplication.shutdown();</code> either by setting the variable to <code>null</code> or by disposing the object (<code>widget.dispose()</code>).
+Make sure to remove all top-level widgets of your application prior to <code>QApplication.shutdown();</code> either by removing all references (<code>widget = null;</code>) or by disposing the object (<code>widget.dispose();</code>).
 
 = Qt Types and Java Types =
 
