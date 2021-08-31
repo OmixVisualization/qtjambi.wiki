@@ -242,7 +242,7 @@ public slots:
     void onLengthChanged(int length);
 </source>
 
-In Java, a signal is a public final member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
+In Java, a signal is a <u>final</u> member variable of type <code>SignalN</code> with <code>N</code>=number of arguments (0-9).
 For private signals use the type <code>PrivateSignalN</code>. The arguments of the signal are given as generic type arguments.
 Java does not allow primitive types (i.e. <code>byte</code>, <code>short</code>, <code>int</code>, <code>long</code>, <code>char</code>, <code>float</code>, <code>double</code> and <code>boolean</code>) as generic 
 type arguments. If you want to specify a primitive type as signal argument use the boxed Java type (one of <code>Byte</code>, <code>Short</code>, <code>Integer</code>, <code>Long</code>, <code>Character</code>, <code>Float</code>, <code>Double</code> and <code>Boolean</code>) annotated with <code>@QtPrimitiveType</code>. <code>@QtPrimitiveType</code> denies emmitting the signal with <code>null</code> parameter.
@@ -258,6 +258,8 @@ void onStatechanged(){}
 void onTextChanged(String text){}
 void onLengthChanged(int length){}
 </source>
+
+If a signal is not declared <code>final</code> <code>QSignalDeclarationException</code> is thrown at runtime.
 
 === Connecting ===
 
