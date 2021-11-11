@@ -1,4 +1,4 @@
-![QtJambi - Java Bindings for Qt](../raw/master/www/images/QtJambi_eyecatcher.png =640x320 "QtJambi - Java Bindings for Qt")
+![QtJambi - Java Bindings for Qt](../raw/master/www/images/QtJambi_eyecatcher.png "QtJambi - Java Bindings for Qt" =640x320)
 
 # Welcome to the QtJambi wiki!
 
